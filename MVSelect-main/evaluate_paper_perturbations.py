@@ -8,6 +8,11 @@ Use --preflight to check paths and generate the test manifest without inference.
 import argparse, csv, hashlib, json, random, statistics
 from pathlib import Path
 
+import os
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 def samples_for_instance(paths, seed, class_idx, object_id, repeat, count):
     rng=random.Random(f'{seed}|{class_idx}|{object_id}|{repeat}|views')
     return rng.sample(sorted(paths),count)
@@ -28,7 +33,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--registry',type=Path,default=Path(__file__).with_name('paper_core_checkpoints.json'))
     p.add_argument('--instances',type=Path,default=Path(__file__).with_name('paper_test_instances.csv'))
-    p.add_argument('--data-root',type=Path,default=Path('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23'))
+    p.add_argument('--data-root',type=Path,default=Path(str(STUDY_DATA_DIR / "modelnet_32_60_1_23")))
     p.add_argument('--epochs',type=int,nargs='+',default=[10,30,100])
     p.add_argument('--repeats',type=int,default=3)
     p.add_argument('--num-views',type=int,default=5)

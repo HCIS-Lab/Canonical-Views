@@ -1,5 +1,10 @@
 import os
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ['OMP_NUM_THREADS'] = '1'
 import numpy as np
 import torch
@@ -83,7 +88,7 @@ if __name__ == '__main__':
     import time
     import tqdm
 
-    dataset = ModelNet40('/home/houyz/Data/modelnet/modelnet40v2png_ori4', 20)
+    dataset = ModelNet40(str(STUDY_DATA_DIR / "modelnet/modelnet40v2png_ori4"), 20)
     dataloader = DataLoader(dataset, 8, num_workers=0)
     imgs, tgt, keep_cams = next(iter(dataloader))
 

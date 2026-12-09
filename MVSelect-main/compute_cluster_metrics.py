@@ -61,6 +61,11 @@ import pandas as pd
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 
 FEATURE_RE = re.compile(r"feature_(\d+)\.npz$")
 
@@ -100,9 +105,9 @@ CLASSNAMES = [
 ]
 
 DEFAULT_DATA_ROOTS = {
-    "rgb": "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23",
-    "edge": "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_23_10.0",
-    "depth": "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/depth_modelnet_32_60_1_23",
+    "rgb": str(STUDY_DATA_DIR / "modelnet_32_60_1_23"),
+    "edge": str(STUDY_DATA_DIR / "modelnet_edge_1_23_10.0"),
+    "depth": str(STUDY_DATA_DIR / "depth_modelnet_32_60_1_23"),
 }
 
 

@@ -9,7 +9,7 @@ The fix uses the dataset’s actual camera mapping, writes the numerical summary
 Transfer `paper_training_export_fix_20260914.zip` into the remote MVSelect-main repository. In the usual GPU environment:
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 unzip paper_training_export_fix_20260914.zip
 python3 paper_training_export_fix_20260914/install_update.py --repo .
 python3 test_paper_training_exports.py
@@ -57,7 +57,7 @@ The three legal runs complete the diagnostic pilot; they do not establish a five
 
 The expanded-family selection JSON is incomplete locally. This only affects exact recovery of its selection trajectory. Finish copying this existing file; no training is required:
 
-`/Users/hankkung/Desktop/Desktop - Hank’s MacBook Pro/Emergent View Bias Pape/compare/paper_e01_pilot_expanded_family_20260914/expanded_family_legacy_seed0/meta_logs/rgb/resnet18steps5_selview_expanded_family_train_ins25_lr0.0005base1.0other1.0select_wd0.0001select0.0001_e100/2026-09-14 01:12:38.471444_selection.json`
+`compare/paper_e01_pilot_expanded_family_20260914/expanded_family_legacy_seed0/meta_logs/rgb/resnet18steps5_selview_expanded_family_train_ins25_lr0.0005base1.0other1.0select_wd0.0001select0.0001_e100/2026-09-14 01:12:38.471444_selection.json`
 
 The optional local model_e0.pth and model_e30.pth copies in that folder are also incomplete, but their server locations/hashes are recorded and the final checkpoint is intact. No additional checkpoint transfer is requested now.
 

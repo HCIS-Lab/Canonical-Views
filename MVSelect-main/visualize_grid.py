@@ -1,9 +1,14 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+from pathlib import Path
+
+REPOSITORY_DIR = Path(__file__).resolve().parents[1]
+
+
 if __name__ == '__main__':
     precs = np.loadtxt(
-        '/home/houyz/Code/MVselect/logs/modelnet40_12/resnet18_max_down1_lr5e-05_b8_e10_dropcam0.0_2023-02-26_04-03-42/prec_94.0_Lstrategy85.8_Rstrategy85.5_theory86.0_avg69.1.txt')
+        str(REPOSITORY_DIR / "MVSelect-main/logs/modelnet40_12/resnet18_max_down1_lr5e-05_b8_e10_dropcam0.0_2023-02-26_04-03-42/prec_94.0_Lstrategy85.8_Rstrategy85.5_theory86.0_avg69.1.txt"))
     precs = precs[len(precs) // 2:]
     N = len(precs)
 

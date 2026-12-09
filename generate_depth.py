@@ -6,6 +6,11 @@ import torch
 from typing import List, Tuple
 from net_depth import DepthNet
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
+
 
 def depth_to_uint16(depth: np.ndarray, invert: bool = False) -> np.ndarray:
     """
@@ -64,9 +69,9 @@ def run_depth_batch(
 def main():
     parser = argparse.ArgumentParser(description="Generate MiDaS depth images for a folder of RGB images (batched).")
     parser.add_argument("--input_folder", type=str, required=False,
-                        default="/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_4")
+                        default=str(STUDY_DATA_DIR / "modelnet_32_60_1_4"))
     parser.add_argument("--output_folder", type=str, required=False,
-                        default="/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_depth_1_4")
+                        default=str(STUDY_DATA_DIR / "modelnet_depth_1_4"))
     parser.add_argument("--ext", type=str, default=".png", help="Only process files with this extension (e.g. .png)")
     parser.add_argument("--model_type", type=str, default="DPT_Hybrid",
                         help="MiDaS model type (e.g., DPT_Hybrid, DPT_Large, MiDaS_small)")

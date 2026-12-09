@@ -9,6 +9,11 @@ import torchvision.transforms as T
 from torchvision.datasets import VisionDataset
 import json
 import sys
+
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[3] / "data")).expanduser()
+
 def load_or_create_list(filepath='pose_table.json', non_roll=False):
     """
     Load a list from a pickle file if it exists; otherwise, create it and save it.
@@ -603,6 +608,6 @@ class RGB_Depth_Edge_Dataset(VisionDataset):
 
 
 if __name__ == '__main__':
-    dataset = ModelNet40('/home/houyz/Data/modelnet/modelnet40_images_new_12x', 12)
+    dataset = ModelNet40(str(STUDY_DATA_DIR / "modelnet/modelnet40_images_new_12x"), 12)
     dataset.__getitem__(0)
     dataset.__getitem__(len(dataset) - 1, visualize=True)

@@ -1,6 +1,11 @@
 import os
 from collections import Counter
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
+
 
 classnames = [
     # "airplane,aeroplane,plane",
@@ -62,7 +67,7 @@ def count_prefixes(folder_path):
 
 
 # Example usage:
-root = "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_40_60/"
+root = str(STUDY_DATA_DIR / "modelnet_40_60")
 for name in classnames:
     folder = os.path.join(root, name, 'train')
     counts = count_prefixes(folder)
@@ -233,7 +238,7 @@ for name in classnames:
 # train,railroad train
 # 38
 # ----
-# (hank3d) kung@thundurus:/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection$ python test.py
+# python test.py
 # bowl
 # 11
 # ----

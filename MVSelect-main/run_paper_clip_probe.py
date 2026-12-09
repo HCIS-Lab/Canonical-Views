@@ -7,11 +7,16 @@ historical values or train CLIP. Original output folders are left unchanged.
 import argparse, hashlib, json, subprocess, sys
 from pathlib import Path
 
+import os
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--gpu-id',type=int,default=0)
     p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--data-root',type=Path,default=Path('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23'))
+    p.add_argument('--data-root',type=Path,default=Path(str(STUDY_DATA_DIR / "modelnet_32_60_1_23")))
     p.add_argument('--plan-only',action='store_true')
     args=p.parse_args();repo=Path(__file__).resolve().parent;script=repo/'clip_zero_shot_view_type.py'
     if not script.is_file():p.error('Place this wrapper in the actual MVSelect-main directory.')

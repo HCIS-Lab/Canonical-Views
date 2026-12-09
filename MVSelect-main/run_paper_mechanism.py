@@ -23,7 +23,11 @@ from paper_mechanism_core import (CONDITIONS, canonical_hash, check_disjoint,
     contrast_values, direction, evaluation_views, job_spec, make_design, sha,
     split_evaluation, training_views)
 
-DEFAULT_DATA = '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23'
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
+DEFAULT_DATA = str(STUDY_DATA_DIR / "modelnet_32_60_1_23")
 
 
 def write_json(path, obj):

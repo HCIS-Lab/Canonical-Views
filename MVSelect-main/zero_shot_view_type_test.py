@@ -27,6 +27,11 @@ import argparse
 import os
 import sys
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import matplotlib.pyplot as plt
@@ -101,24 +106,24 @@ def parse_args():
 def build_fpath(dataset):
     if dataset == "rgb":
         return os.path.expanduser(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23")
+            str(STUDY_DATA_DIR / "modelnet_32_60_1_23"))
     if dataset == "edge":
         return os.path.expanduser(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_23_10.0")
+            str(STUDY_DATA_DIR / "modelnet_edge_1_23_10.0"))
     if dataset == "depth":
         return os.path.expanduser(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/depth_modelnet_32_60_1_23")
+            str(STUDY_DATA_DIR / "depth_modelnet_32_60_1_23"))
     # Composite datasets: dict of representations
     fp = {}
     if "rgb" in dataset:
         fp["rgb"] = os.path.expanduser(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23")
+            str(STUDY_DATA_DIR / "modelnet_32_60_1_23"))
     if "depth" in dataset:
         fp["depth"] = os.path.expanduser(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/depth_modelnet_32_60_1_23")
+            str(STUDY_DATA_DIR / "depth_modelnet_32_60_1_23"))
     if "edge" in dataset:
         fp["edge"] = os.path.expanduser(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_23_10.0")
+            str(STUDY_DATA_DIR / "modelnet_edge_1_23_10.0"))
     return fp
 
 

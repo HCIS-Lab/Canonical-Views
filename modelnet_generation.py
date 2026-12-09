@@ -33,6 +33,11 @@ from pytorch3d.renderer import Materials
 # add path for demo utils functions 
 import sys
 import os
+
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
 sys.path.append(os.path.abspath(''))
 
 from typing import Optional, Tuple
@@ -513,13 +518,13 @@ def major_axis_angles(
 
 def main(args):
 
-    with open('/nfs/wattrel/data/md0/kung/ShapeNetCore.v2/taxonomy.json', 'r') as file:
+    with open(str(STUDY_DATA_DIR / "ShapeNetCore.v2/taxonomy.json"), 'r') as file:
         taxonomy_json = json.load(file)
 
     device = torch.device("cuda:0")
     torch.cuda.set_device(device)
 
-    SHAPENET_PATH = "/nfs/wattrel/data/md0/kung/ShapeNetCore.v2"
+    SHAPENET_PATH = str(STUDY_DATA_DIR / "ShapeNetCore.v2")
     shapenet_dataset = ShapeNetCore(SHAPENET_PATH, version=2)
 
 

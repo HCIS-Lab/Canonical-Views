@@ -16,7 +16,7 @@ else
     SELECTION_DIR="${SELECTION_DIR:-${ROOT_DIR}/meta_logs/${DATASET}/${EXPERIMENT}}"
     EXPERIMENT_NAME="${EXPERIMENT}"
 fi
-DATA_ROOT="${DATA_ROOT:-/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23}"
+DATA_ROOT="${DATA_ROOT:-${CANONICAL_VIEWS_DATA:-${ROOT_DIR}/../data}/modelnet_32_60_1_23}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-${ROOT_DIR}/compare/policy_replay_${ARCH}/${EXPERIMENT_NAME}}"
 SEEDS="${SEEDS:-0 1 2}"
 EPOCHS="${EPOCHS:-100}"

@@ -1,5 +1,11 @@
 import os
 
+
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ['OMP_NUM_THREADS'] = '1'
 import time
 import itertools
@@ -25,7 +31,6 @@ from src.trainer_mvcnn import ClassifierTrainer
 from torch.utils.data import DataLoader, default_collate
 import torch.nn as nn
 import json
-from pathlib import Path
 def main(args):
     # check if in debug mode
     gettrace = getattr(sys, 'gettrace', None)
@@ -55,7 +60,7 @@ def main(args):
 
     # dataset
 
-    fpath = os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23')
+    fpath = os.path.expanduser(str(STUDY_DATA_DIR / "modelnet_32_60_1_23"))
 
     num_cam = args.num_cam
     args.task = 'mvcnn'
@@ -97,14 +102,14 @@ def main(args):
 
     train_set = Downstream_ModelNet40(
         selection_dir, args.selected_view_type, args.start, args.end, \
-        '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23', \
+        str(STUDY_DATA_DIR / "modelnet_32_60_1_23"), \
         num_cam, split='test', per_cls_instances=args.num_train_instances, select=args.select)
     
     
     # if args.select == 'selected_test':
     test_set = Downstream_ModelNet40(
         selection_dir, args.selected_view_type, args.start, args.end, \
-        '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23', \
+        str(STUDY_DATA_DIR / "modelnet_32_60_1_23"), \
         num_cam, split='test-down', per_cls_instances=5, select='random')
 
     def seed_worker(worker_id):

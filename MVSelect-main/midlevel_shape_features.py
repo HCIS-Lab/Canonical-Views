@@ -17,6 +17,11 @@ import os
 import tempfile
 from collections import defaultdict
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(),
                                                    "mvselect_matplotlib"))
 
@@ -27,7 +32,7 @@ from PIL import Image
 from scipy import ndimage
 
 
-DEFAULT_DATA_ROOT = "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23"
+DEFAULT_DATA_ROOT = str(STUDY_DATA_DIR / "modelnet_32_60_1_23")
 CACHE_VERSION = "v2"
 
 VIEW_BUCKETS = [

@@ -9,8 +9,8 @@ Then, please follow the installation guide for [matlab-engine](https://au.mathwo
 e.g. 
 
 ```shell script
-cd /usr/local/MATLAB/R2019a/extern/engines/python
-python setup.py build --build-base="/home/houyz/matlab/" install --prefix="/home/houyz/miniconda3"
+cd "$MATLAB_ROOT/extern/engines/python"
+python setup.py build --build-base="./build" install --prefix="$(python -c 'import sys; print(sys.prefix)')"
 ```
 
 ## Demo

@@ -12,7 +12,7 @@ python3 collect_paper_records.py
 ```
 
 The default image directory is the one specified for RGB in `main.py`:
-`/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23`.
+`data/modelnet_32_60_1_23`.
 If the images actually used are elsewhere, provide that directory with
 `--dataset-root /actual/path`. Run against the dataset used for the paper.
 

@@ -752,8 +752,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="LSTM-based RL view selector with filename-tagged stats and test-accuracy reward")
 
     parser.add_argument("--selector_features", type=str, default="r50", choices=["r50", "edge"])
-    parser.add_argument("--dataset_root", type=str, default='/nfs/wattrel/data/md0/kung/shapenet_dataset_short', help="Path to dataset root")
-    parser.add_argument("--features_subdir", type=str, default='/nfs/wattrel/data/md0/kung/shapenet_dataset_short/feature_r50', help="Subdir with features (.pt)")
+    parser.add_argument("--dataset_root", type=str, default=os.path.join(os.environ.get("CANONICAL_VIEWS_DATA", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")), "shapenet_dataset_short"), help="Path to dataset root")
+    parser.add_argument("--features_subdir", type=str, default="feature_r50", help="Subdir with features (.pt)")
     parser.add_argument("--m", type=int, default=10, help="Train instances per class")
     parser.add_argument("--t", type=int, default=5, help="Test instances per class after the m train instances (None=all remaining)")
     parser.add_argument("--K", type=int, default=3, help="Number of views to select per instance (after the random start)")

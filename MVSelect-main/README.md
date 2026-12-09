@@ -1,7 +1,6 @@
 # Learning to Select Camera Views: Efficient Multiview Understanding at Few Glances
 
-Publication-ready caption templates for the generated analysis figures are
-collected in [`../PAPER_FIGURE_CAPTIONS.md`](../PAPER_FIGURE_CAPTIONS.md).
+For the manuscript figures, use the [figure and source data index](../README.md#reproduce-the-figures).
 
 ## Overview
 We release code for **MVSelect**, a view selection module for efficient multiview understanding. Parallel to reducing the image resolution or using lighter network backbones, the proposed approach reduces the computational cost for multiview understanding by limiting the number of views considered. 

@@ -139,8 +139,8 @@ use the MVSelect sweep when comparing selector policies such as `no_freeze`,
 `freeze_10`, or `selview_expanded_family`.
 
 All scripts share two hardcoded defaults that point at the local data layout:
-- `--data_root /nfs/wattrel/.../modelnet_32_60_1_23`
-- `--selection_dir /nfs/wattrel/.../MVSelect-main/meta_logs/rgb/...` (when needed)
+- `--data_root data/modelnet_32_60_1_23`
+- `--selection_dir MVSelect-main/meta_logs/rgb/...` (when needed)
 
 Override either on the CLI when relevant. All scripts support `--shard i/N` for
 multi-GPU parallelism, plus a `--from_csv` plot-only mode for merging shard CSVs

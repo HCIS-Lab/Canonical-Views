@@ -26,6 +26,11 @@ import os
 import random
 import tempfile
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ.setdefault(
     "MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "mvselect_matplotlib"))
 
@@ -51,8 +56,7 @@ from src.models.mvselect import aggregate_feat
 
 
 DEFAULT_DATA_ROOT = (
-    "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/"
-    "modelnet_32_60_1_23"
+    str(STUDY_DATA_DIR / "modelnet_32_60_1_23")
 )
 PROTOCOLS = [
     "frozen",

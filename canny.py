@@ -4,6 +4,11 @@ import torch
 from torch.autograd import Variable
 from net_canny import Net
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
+
 def canny(raw_img, output_path, use_cuda=False):
     """
     Generates a thresholded Canny edge image from `raw_img` and saves to `output_path`.
@@ -27,8 +32,8 @@ def canny(raw_img, output_path, use_cuda=False):
     cv2.imwrite(output_path, edge_img)
 
 if __name__ == '__main__':
-    input_folder = '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_19'
-    output_folder = '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_19'
+    input_folder = str(STUDY_DATA_DIR / "modelnet_32_60_1_19")
+    output_folder = str(STUDY_DATA_DIR / "modelnet_edge_1_19")
 
     os.makedirs(output_folder, exist_ok=True)
 

@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "${ROOT_DIR}/experiment_arch.sh"
 SPLIT="${SPLIT:-test}"
-DATA_ROOT="${DATA_ROOT:-/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23}"
+DATA_ROOT="${DATA_ROOT:-${CANONICAL_VIEWS_DATA:-${ROOT_DIR}/../data}/modelnet_32_60_1_23}"
 CACHE_CSV="${CACHE_CSV:-${ROOT_DIR}/cache/midlevel_features_v2_${SPLIT}.csv}"
 HIGHLIGHT_SELECTED="${HIGHLIGHT_SELECTED:-1}"
 SELECTION_DIR="${SELECTION_DIR:-${ROOT_DIR}/meta_logs/rgb/${MVSELECT_BASE_EXPERIMENT}}"
