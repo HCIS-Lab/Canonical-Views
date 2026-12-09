@@ -12,6 +12,11 @@ import sys
 import random
 from collections import defaultdict
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[3] / "data")).expanduser()
+
+
 
 
 class Downstream_ModelNet40(VisionDataset):
@@ -222,6 +227,6 @@ class Downstream_ModelNet40(VisionDataset):
 
 
 if __name__ == '__main__':
-    dataset = ModelNet40('/home/houyz/Data/modelnet/modelnet40_images_new_12x', 12)
+    dataset = ModelNet40(str(STUDY_DATA_DIR / "modelnet/modelnet40_images_new_12x"), 12)
     dataset.__getitem__(0)
     dataset.__getitem__(len(dataset) - 1, visualize=True)

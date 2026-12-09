@@ -549,8 +549,8 @@ class FeatureDataset(Dataset):
         rot_input = torch.tensor(rot_input)
 
         rot = x+'_'+y+'_'+z
-        # /nfs/wattrel/data/md0/kung/ShapeNet/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/.jpg
-        # /nfs/wattrel/data/md0/kung/ShapeNet/feature/airplane/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/xxx.pt
+        # data/ShapeNet/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/.jpg
+        # data/ShapeNet/feature/airplane/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/xxx.pt
         image_file_path = self.feature_paths[idx].split('/')
         image_file_path[-1] = image_file_path[-1].replace('.pt', '')
         
@@ -613,8 +613,8 @@ class DepthFeatureDataset(Dataset):
         rot_input = torch.tensor(rot_input)
 
         rot = x+'_'+y+'_'+z
-        # /nfs/wattrel/data/md0/kung/ShapeNet/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/.jpg
-        # /nfs/wattrel/data/md0/kung/ShapeNet/feature/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/xxx.pt
+        # data/ShapeNet/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/.jpg
+        # data/ShapeNet/feature/airplane/train/1021a0914a7207aff927ed529ad90a11/screenshot/xxx.pt
         image_file_path = self.feature_paths[idx].split('/')
         image_file_path[-1] = image_file_path[-1].replace('.pt', '')
         

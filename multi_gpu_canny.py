@@ -8,11 +8,16 @@ from torchvision import transforms
 from tqdm import tqdm
 from net_canny import Net
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
+
 # ============================
 # Configuration
 # ============================
-IMAGE_ROOT = '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23'
-EDGE_ROOT = '/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_23'
+IMAGE_ROOT = str(STUDY_DATA_DIR / "modelnet_32_60_1_23")
+EDGE_ROOT = str(STUDY_DATA_DIR / "modelnet_edge_1_23")
 
 BATCH_SIZE = 2048
 NUM_WORKERS = 8

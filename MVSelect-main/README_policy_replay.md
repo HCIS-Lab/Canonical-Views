@@ -146,7 +146,7 @@ Or pass an absolute selection directory:
 
 ```bash
 ARCH=resnet18 GPUS=4 \
-SELECTION_DIR=/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main/meta_logs/rgb/<experiment> \
+SELECTION_DIR=MVSelect-main/meta_logs/rgb/<experiment> \
   ./run_policy_replay_experiment.sh
 ```
 

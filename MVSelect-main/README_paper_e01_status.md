@@ -9,7 +9,7 @@ Do not delete/rename that directory or bypass the guard. It may contain reusable
 Transfer paper_e01_status_20260915.zip into MVSelect-main on the shared server filesystem. Install it once, then inspect from any server that can read the same compare directory. The checker uses only the Python standard library and needs no GPU allocation.
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 unzip -n paper_e01_status_20260915.zip
 python3 test_paper_e01_status.py
 python3 inspect_paper_e01_status.py --root compare --output compare/paper_e01_existing_work_20260915.json

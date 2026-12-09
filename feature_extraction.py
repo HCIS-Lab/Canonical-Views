@@ -6,6 +6,11 @@ import os
 from tqdm import tqdm
 from torch.utils.data import DataLoader, Dataset
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
+
 def get_resnet50_model():
     model = models.resnet50(pretrained=True)
     model = torch.nn.Sequential(*list(model.children())[:-1])  # Remove the final classification layer
@@ -67,9 +72,9 @@ def save_features_for_folder(input_folder, output_folder, model, device, batch_s
 if __name__ == "__main__":
     # input_folder = "/N/project/ego4d_vlm/ShapeNet"
     # output_folder = "/N/project/ego4d_vlm/ShapeNet/feature"
-    input_folder = "/nfs/wattrel/data/md0/kung/shapenet_dataset/"
+    input_folder = str(STUDY_DATA_DIR / "shapenet_dataset")
 
-    output_folder = "/nfs/wattrel/data/md0/kung/shapenet_dataset/feature_r50"
+    output_folder = str(STUDY_DATA_DIR / "shapenet_dataset/feature_r50")
     os.makedirs(output_folder, exist_ok=True)
 
     # output_folder = "/N/project/ego4d_vlm/ShapeNet/feature_18_1stconv"

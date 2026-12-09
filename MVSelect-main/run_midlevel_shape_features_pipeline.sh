@@ -38,7 +38,7 @@ COMPARISON_NAME="$(mvselect_arch_scoped_name "${COMPARISON_NAME}")"
 
 DATASET="${DATASET:-rgb}"
 SPLIT="${SPLIT:-test}"
-DATA_ROOT="${DATA_ROOT:-/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23}"
+DATA_ROOT="${DATA_ROOT:-${CANONICAL_VIEWS_DATA:-${ROOT_DIR}/../data}/modelnet_32_60_1_23}"
 CACHE_CSV="${CACHE_CSV:-${ROOT_DIR}/cache/midlevel_features_v2_${SPLIT}.csv}"
 FORCE_RECOMPUTE="${FORCE_RECOMPUTE:-0}"
 LIMIT_IMAGES="${LIMIT_IMAGES:-}"

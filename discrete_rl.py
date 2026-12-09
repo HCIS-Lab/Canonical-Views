@@ -17,6 +17,11 @@ import csv
 import clip
 
 from dust3r.model import AsymmetricCroCo3DStereo
+
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
 # from vggt.models.vggt import VGGT          # provided by the repo
 # from vggt.utils.load_fn import load_and_preprocess_images
 
@@ -254,7 +259,7 @@ def next_view(current_view, class_idx, image_dict, current_rot, action):
 
     current_view = Image.open(closest_view).convert('RGB')
     current_view = transform(current_view)
-    full_path = closest_view.replace("..", "/nfs/wattrel/data/md0/kung")
+    full_path = closest_view.replace("..", str(STUDY_DATA_DIR))
     first_entropy, sec_entropy = entropy_dict[full_path]['First Order Entropy'], entropy_dict[full_path]['Second Order Entropy'] 
     return current_view, matched_rot, float(first_entropy), float(sec_entropy)
 

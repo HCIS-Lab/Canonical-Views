@@ -9,7 +9,7 @@ cd "${ROOT_DIR}"
 
 DATASET="${DATASET:-rgb}"
 EXPERIMENT="${EXPERIMENT:-${MVSELECT_BASE_EXPERIMENT}}"
-DATA_ROOT="${DATA_ROOT:-/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23}"
+DATA_ROOT="${DATA_ROOT:-${CANONICAL_VIEWS_DATA:-${ROOT_DIR}/../data}/modelnet_32_60_1_23}"
 CACHE_CSV="${CACHE_CSV:-${ROOT_DIR}/cache/midlevel_features_v2_test.csv}"
 GPU_ID="${GPU_ID:-0}"
 SELECTION_EPOCH="${SELECTION_EPOCH:-100}"

@@ -14,6 +14,11 @@ from src.models.architectures import (
     TINYVIT_TIMM_MODEL,
 )
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[3] / "data")).expanduser()
+
+
 
 # class MVCNN(MultiviewBase):
 #     def __init__(self, dataset, arch='resnet18', aggregation='max', dataset_name=''):
@@ -75,10 +80,14 @@ from src.models.architectures import (
 
 class MVCNN(MultiviewBase):
     def __init__(self, dataset, arch='resnet18', aggregation='max',
-                 dataset_name='', active_single_view=False):
+                 dataset_name='', active_single_view=False, tinyvit_model=None,
+                 tinyvit_checkpoint=False):
         super().__init__(dataset, aggregation)
         self.arch = arch
         self.active_single_view = bool(active_single_view)
+        self.tinyvit_checkpoint = bool(tinyvit_checkpoint)
+        if self.tinyvit_checkpoint and arch != 'tinyvit':
+            raise ValueError('tinyvit_checkpoint requires the TinyViT backbone')
         input_channels = 3
         if dataset_name in ['rgb_depth', 'rgb_edge', 'depth_edge']:
             input_channels = 6
@@ -132,8 +141,9 @@ class MVCNN(MultiviewBase):
                     "or run `pip install timm==0.9.16`."
                 ) from ex
 
+            self.tinyvit_model = tinyvit_model or TINYVIT_TIMM_MODEL
             self.base = timm.create_model(
-                TINYVIT_TIMM_MODEL,
+                self.tinyvit_model,
                 pretrained=True,
                 num_classes=0,
                 global_pool='avg',
@@ -144,7 +154,7 @@ class MVCNN(MultiviewBase):
             expected_dim = ARCHITECTURE_FEATURE_DIMS["tinyvit"]
             if base_dim != expected_dim:
                 raise RuntimeError(
-                    f"{TINYVIT_TIMM_MODEL} returned {base_dim} features; "
+                    f"{self.tinyvit_model} returned {base_dim} features; "
                     f"expected {expected_dim}. Check the installed timm version.")
 
         else:
@@ -184,7 +194,11 @@ class MVCNN(MultiviewBase):
         # timm TinyViT returns pooled pre-logit features because num_classes=0.
         # Gradients remain enabled so the ImageNet-pretrained backbone can be
         # fine-tuned together with the classifier and selector.
-        feats = self.base(imgs)
+        if self.tinyvit_checkpoint and self.training and torch.is_grad_enabled():
+            from src.models.tinyvit_memory import checkpointed_forward
+            feats = checkpointed_forward(self.base, imgs)
+        else:
+            feats = self.base(imgs)
         if feats.ndim == 4:
             feats = F.adaptive_avg_pool2d(feats, 1).flatten(1)
         if feats.ndim != 2:
@@ -204,7 +218,7 @@ if __name__ == '__main__':
     from thop import profile
     import itertools
 
-    dataset = ModelNet40('/home/houyz/Data/modelnet/modelnet40_images_new_12x', 12)
+    dataset = ModelNet40(str(STUDY_DATA_DIR / "modelnet/modelnet40_images_new_12x"), 12)
     dataloader = DataLoader(dataset, 1, False, num_workers=0)
     imgs, tgt, keep_cams = next(iter(dataloader))
     model = MVCNN(dataset).cuda()

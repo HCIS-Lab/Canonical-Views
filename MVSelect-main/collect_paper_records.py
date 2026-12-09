@@ -22,6 +22,10 @@ import re
 import shutil
 import tarfile
 
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 PATTERN = re.compile(r"^(?P<object_id>[^_]+)_(?P<camera>\d+)_e(?P<e>[-+\d.]+)_a(?P<a>[-+\d.]+)_r(?P<r>[-+\d.]+)_")
 SMALL_RECORDS = [
     'run_summary.json', 'metrics.csv', 'policy_epoch_schedule.json',
@@ -174,7 +178,7 @@ def collect_records(repo, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo-root', type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument('--dataset-root', type=Path, default=Path('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23'))
+    parser.add_argument('--dataset-root', type=Path, default=Path(str(STUDY_DATA_DIR / "modelnet_32_60_1_23")))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     repo = args.repo_root.resolve()

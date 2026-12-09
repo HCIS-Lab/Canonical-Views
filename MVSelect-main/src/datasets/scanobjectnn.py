@@ -40,6 +40,11 @@ from pytorch3d.renderer import (
     NormWeightedCompositor
 )
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[3] / "data")).expanduser()
+
+
 
 # this code is borrowed from https://github.com/ajhamdi/mvtorch/blob/main/mvtorch/data.py
 class ScanObjectNNPointCloud(Dataset):
@@ -333,12 +338,12 @@ class ScanObjectNN(ModelNet40):
 
 if __name__ == '__main__':
     split = 'train'
-    dataset = ScanObjectNNPointCloud('/home/houyz/Data/ScanObjectNN', split)
-    save_mv_img_dataset(dataset, '/home/houyz/Data/ScanObjectNN_pc', 12, split)
+    dataset = ScanObjectNNPointCloud(str(STUDY_DATA_DIR / "ScanObjectNN"), split)
+    save_mv_img_dataset(dataset, str(STUDY_DATA_DIR / "ScanObjectNN_pc"), 12, split)
     split = 'test'
-    dataset = ScanObjectNNPointCloud('/home/houyz/Data/ScanObjectNN', split)
-    save_mv_img_dataset(dataset, '/home/houyz/Data/ScanObjectNN_pc', 12, split)
-    # dataset = ScanObjectNN('/home/houyz/Data/ScanObjectNN')
+    dataset = ScanObjectNNPointCloud(str(STUDY_DATA_DIR / "ScanObjectNN"), split)
+    save_mv_img_dataset(dataset, str(STUDY_DATA_DIR / "ScanObjectNN_pc"), 12, split)
+    # dataset = ScanObjectNN('data/ScanObjectNN')
     # dataset.__getitem__(0)
     # dataset.__getitem__(len(dataset) - 1, visualize=True)
     pass

@@ -1,5 +1,11 @@
 import os
 
+
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ['OMP_NUM_THREADS'] = '1'
 import time
 import itertools
@@ -27,7 +33,6 @@ from src.trainer_mvcnn import ClassifierTrainer
 from torch.utils.data import DataLoader, default_collate
 import torch.nn as nn
 import json
-from pathlib import Path
 from filelock import FileLock
 
 def main(args):
@@ -59,22 +64,22 @@ def main(args):
 
     # dataset
     if  args.dataset == 'rgb':
-        fpath = os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23')
+        fpath = os.path.expanduser(str(STUDY_DATA_DIR / "modelnet_32_60_1_23"))
         
 
     elif args.dataset == 'edge':
-        fpath = os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_23_10.0')
+        fpath = os.path.expanduser(str(STUDY_DATA_DIR / "modelnet_edge_1_23_10.0"))
 
     elif args.dataset == 'depth':
-        fpath = os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/depth_modelnet_32_60_1_23')
+        fpath = os.path.expanduser(str(STUDY_DATA_DIR / "depth_modelnet_32_60_1_23"))
     else:
         fpath = {}
         if 'rgb' in args.dataset:
-            fpath['rgb'] = os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23')
+            fpath['rgb'] = os.path.expanduser(str(STUDY_DATA_DIR / "modelnet_32_60_1_23"))
         if 'depth' in args.dataset:
-            fpath['depth'] =os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/depth_modelnet_32_60_1_23')
+            fpath['depth'] =os.path.expanduser(str(STUDY_DATA_DIR / "depth_modelnet_32_60_1_23"))
         if 'edge' in args.dataset:
-            fpath['edge'] = os.path.expanduser('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_edge_1_23_10.0')
+            fpath['edge'] = os.path.expanduser(str(STUDY_DATA_DIR / "modelnet_edge_1_23_10.0"))
      
 
     if args.non_roll:
@@ -180,6 +185,8 @@ def main(args):
             args.aggregation,
             args.dataset,
             active_single_view=args.active_single_view,
+            tinyvit_model=args.tinyvit_model,
+            tinyvit_checkpoint=getattr(args, 'tinyvit_checkpoint', False),
         ).cuda()
         # model= nn.DataParallel(model)
 
@@ -638,6 +645,11 @@ if __name__ == '__main__':
     parser.add_argument('--arch', type=str, default='resnet18',
                         choices=SUPPORTED_ARCHITECTURES,
                         help='Image backbone. tinyvit uses timm TinyViT-5M/224.')
+    parser.add_argument('--tinyvit_model', default=None,
+                        choices=['tiny_vit_5m_224.in1k', 'tiny_vit_5m_224.dist_in22k_ft_in1k'],
+                        help='Optional TinyViT pretrained checkpoint; omitted preserves the existing default.')
+    parser.add_argument('--tinyvit_checkpoint', action='store_true',
+                        help='Save TinyViT training activation memory while preserving full gradients and batch-normalization updates.')
     parser.add_argument('--aggregation', type=str, default='max', choices=['mean', 'max'])
     parser.add_argument('-d', '--dataset', type=str, default='rgb',
                         choices=['rgb','depth', 'edge', 'rgb_depth', 'rgb_edge', 'depth_edge', 'rgb_depth_edge'])

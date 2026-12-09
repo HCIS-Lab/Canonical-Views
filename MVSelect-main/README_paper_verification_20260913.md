@@ -10,7 +10,7 @@ Run from the remote repository in the same Python/GPU environment used for the
 original experiments:
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 ```
 
 All files in this bundle are installed in the actual local MVSelect-main

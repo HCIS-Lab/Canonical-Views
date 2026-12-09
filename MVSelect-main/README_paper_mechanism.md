@@ -15,12 +15,12 @@ The implementation combines the corrected individual-source replay requested in 
 
 The new code is installed in the actual local MVSelect-main repository. Copy `paper_mechanism_20260916.zip` to this existing server directory:
 
-`/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main/`
+`MVSelect-main/`
 
 Activate the same working `hank3d` environment used for the completed corrected-target models. From that directory:
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 unzip -o paper_mechanism_20260916.zip
 python3 -m unittest test_paper_mechanism.py -v
 ```

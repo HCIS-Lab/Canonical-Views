@@ -7,7 +7,7 @@ The author confirms that the 12 GPUs are spread across servers or separate alloc
 Transfer paper_e01_parallel_20260914.zip to the repository directory and use the GPU environment that completed the pilot. On any server sharing this repository:
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 unzip -n paper_e01_parallel_20260914.zip
 python3 test_paper_e01_parallel.py
 ```

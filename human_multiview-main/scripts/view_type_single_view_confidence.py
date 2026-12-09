@@ -37,6 +37,11 @@ import torch
 from PIL import Image
 from tqdm import tqdm
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[2] / "data")).expanduser()
+
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from human_multiview.config import RESULTS_DIR
@@ -64,7 +69,7 @@ def parse_args():
                         'single-view confidence cleanly.')
     p.add_argument("--gpu_id", type=int, default=0)
     p.add_argument("--data_root", type=str,
-                   default="/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23")
+                   default=str(STUDY_DATA_DIR / "modelnet_32_60_1_23"))
     p.add_argument("--split", type=str, default="test")
     p.add_argument("--per_cls_instances", type=int, default=25)
     p.add_argument("--n_runs", type=int, default=1,

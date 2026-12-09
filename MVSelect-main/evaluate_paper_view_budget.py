@@ -12,6 +12,11 @@ import random
 import statistics
 from pathlib import Path
 
+import os
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 
 def digest(path):
     h = hashlib.sha256()
@@ -50,7 +55,7 @@ def main():
     p.add_argument('--registry', type=Path, default=here / 'paper_core_checkpoints.json')
     p.add_argument('--instances', type=Path, default=here / 'paper_test_instances.csv')
     p.add_argument('--pose-table', type=Path, default=here / 'paper_pose_table.json')
-    p.add_argument('--data-root', type=Path, default=Path('/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23'))
+    p.add_argument('--data-root', type=Path, default=Path(str(STUDY_DATA_DIR / "modelnet_32_60_1_23")))
     p.add_argument('--repeats', type=int, default=3)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--gpu-id', type=int, default=0)

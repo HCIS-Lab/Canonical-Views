@@ -1,0 +1,107 @@
+{
+  "instance_id": "a44fb2514e9ab51f79138cc3f6db7577",
+  "appearance": "gold pickup truck; folder name is not used to infer object category",
+  "metadata_source": "camera parameters, angles and geometry flags transcribed from original filenames, not estimated from pixels",
+  "scope": "Author-supplied original 224-by-224 dataset renders of the same object. Original files retained unchanged. Display viewport removes the same blank top/bottom margins from all five images without retouching or changing their relative scale. These illustrations are not used to compute selection statistics.",
+  "views": [
+    {
+      "file": "a44fb2514e9ab51f79138cc3f6db7577_5_e-180.0_a-90.0_r0.0_eye89.924_upright92.495_planar.png",
+      "sha256": "6bf1579a91adb8b628a37bcbd857200e28b736096e18de6c6f5fe12afd128b4d",
+      "size_pixels": [
+        224,
+        224
+      ],
+      "name": "Expanded",
+      "description": "Side-on planar example",
+      "filename_metadata": {
+        "elevation_degrees": -180,
+        "azimuth_degrees": -90,
+        "roll_degrees": 0,
+        "eye_degrees": 89.924,
+        "planar_flag": true,
+        "short_flag": false
+      }
+    },
+    {
+      "file": "a44fb2514e9ab51f79138cc3f6db7577_6_e-180.0_a-67.5_r0.0_eye67.447_upright92.702_like.png",
+      "sha256": "e9a4fa2f8af9a5abeaee2f4df8b3fb6be4a9751ad140c8da4c4051c83a12257b",
+      "size_pixels": [
+        224,
+        224
+      ],
+      "name": "Expanded-like",
+      "description": "22.5\u00b0 from side-on",
+      "filename_metadata": {
+        "elevation_degrees": -180,
+        "azimuth_degrees": -67.5,
+        "roll_degrees": 0,
+        "planar_flag": false,
+        "near_planar_flag": true,
+        "short_flag": false
+      }
+    },
+    {
+      "file": "a44fb2514e9ab51f79138cc3f6db7577_9_e-180.0_a0.0_r0.0_eye2.496_upright-178.264_planar_short.png",
+      "sha256": "8c66a38115b450e422666398e88af7d6d857311127d5b93cb982aebea2f90d9a",
+      "size_pixels": [
+        224,
+        224
+      ],
+      "name": "Foreshortened",
+      "description": "End-on planar example",
+      "filename_metadata": {
+        "elevation_degrees": -180,
+        "azimuth_degrees": 0,
+        "roll_degrees": 0,
+        "eye_degrees": 2.496,
+        "planar_flag": true,
+        "short_flag": true
+      }
+    },
+    {
+      "file": "a44fb2514e9ab51f79138cc3f6db7577_8_e-180.0_a-22.5_r0.0_eye22.556_upright96.516_short_like.png",
+      "sha256": "8c95c06dcbea538e2a9be5062dca4e2959f8cf782f4f95223a5314f39c66f157",
+      "size_pixels": [
+        224,
+        224
+      ],
+      "name": "Foreshortened-like",
+      "description": "22.5\u00b0 from end-on",
+      "filename_metadata": {
+        "elevation_degrees": -180,
+        "azimuth_degrees": -22.5,
+        "roll_degrees": 0,
+        "planar_flag": false,
+        "near_planar_flag": true,
+        "short_flag": true
+      }
+    },
+    {
+      "file": "a44fb2514e9ab51f79138cc3f6db7577_7_e-180.0_a-45.0_r0.0_eye44.979_upright93.531.png",
+      "sha256": "18359465412e1a6089c4d72588dc847f7387121bd24c175a2bac400cee8f14b2",
+      "size_pixels": [
+        224,
+        224
+      ],
+      "name": "Remainder",
+      "description": "Oblique example",
+      "filename_metadata": {
+        "elevation_degrees": -180,
+        "azimuth_degrees": -45,
+        "roll_degrees": 0,
+        "eye_degrees": 44.979,
+        "planar_flag": false,
+        "short_flag": false
+      }
+    }
+  ],
+  "display_viewport": {
+    "pixel_bounds": [
+      0,
+      55,
+      224,
+      165
+    ],
+    "reason": "remove blank white margins only; identical viewport for all five views"
+  }
+}

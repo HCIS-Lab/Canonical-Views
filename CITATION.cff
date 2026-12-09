@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the study code."
+title: "Canonical-Views: Code and figure source data for the emergent view bias study"
+type: software
+authors:
+  - name: "HCIS Lab"
+repository-code: "https://github.com/HCIS-Lab/Canonical-Views"
+version: "2026.12-rc1"
+license: MIT

@@ -37,6 +37,13 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
+from pathlib import Path
+
+REPOSITORY_DIR = Path(__file__).resolve().parents[2]
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[2] / "data")).expanduser()
+
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from human_multiview.config import RESULTS_DIR
@@ -64,7 +71,7 @@ def parse_args():
                    help="Architecture of the MVSelect experiment that produced "
                         "the selections; used only for default input/output paths.")
     p.add_argument("--data_root", type=str,
-                   default="/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23",
+                   default=str(STUDY_DATA_DIR / "modelnet_32_60_1_23"),
                    help="Root of modelnet_32_60_1_23 (per-class subfolders).")
     p.add_argument("--selection_dir", type=str, default=None,
                    help="Folder containing the agent's *_selection.json files.")
@@ -216,8 +223,7 @@ def main():
             "select_wd0.0001select0.0001_e100"
         )
         args.selection_dir = os.path.join(
-            "/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/"
-            "MVSelect-main/meta_logs/rgb",
+            str(REPOSITORY_DIR / "MVSelect-main/meta_logs/rgb"),
             exp,
         )
 

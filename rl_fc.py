@@ -14,6 +14,11 @@ import json
 import re
 import numpy as np
 import matplotlib
+
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[0] / "data")).expanduser()
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from tqdm import tqdm, trange
@@ -547,8 +552,8 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Sequential RL view selector with filename-tagged stats and test-accuracy reward")
-    parser.add_argument("--dataset_root", type=str, default='/nfs/wattrel/data/md0/kung/shapenet_dataset', help="Path to dataset root")
-    parser.add_argument("--features_subdir", type=str, default='/nfs/wattrel/data/md0/kung/shapenet_dataset/feature_r50', help="Subdir with features (.pt)")
+    parser.add_argument("--dataset_root", type=str, default=str(STUDY_DATA_DIR / "shapenet_dataset"), help="Path to dataset root")
+    parser.add_argument("--features_subdir", type=str, default="feature_r50", help="Subdir with features (.pt)")
     parser.add_argument("--m", type=int, default=10, help="Train instances per class")
     parser.add_argument("--t", type=int, default=5, help="Test instances per class after the m train instances (None=all remaining)")
     parser.add_argument("--K", type=int, default=3, help="Number of views to select per instance (after the random start)")

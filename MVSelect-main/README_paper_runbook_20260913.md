@@ -16,7 +16,7 @@ These changes are also installed in the actual local repository. From the remote
 repository, run:
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 unzip paper_runbook_update_20260913.zip
 python3 paper_runbook_update_20260913/install_update.py --repo .
 ```

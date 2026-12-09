@@ -9,7 +9,7 @@ The fix uses the dataset’s actual camera mapping, writes the numerical summary
 Transfer `paper_training_export_fix_20260914.zip` into the remote MVSelect-main repository. In the usual GPU environment:
 
 ```bash
-cd /nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/MVSelect-main
+cd MVSelect-main
 unzip paper_training_export_fix_20260914.zip
 python3 paper_training_export_fix_20260914/install_update.py --repo .
 python3 test_paper_training_exports.py

@@ -31,6 +31,11 @@ import os
 import random
 import sys
 
+from pathlib import Path
+
+STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[1] / "data")).expanduser()
+
+
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import matplotlib.pyplot as plt
@@ -119,7 +124,7 @@ def parse_args():
     p = argparse.ArgumentParser(formatter_class=argparse.RawDescriptionHelpFormatter,
                                 description=__doc__)
     p.add_argument("--data_root", type=str,
-                   default="/nfs/wattrel/data/md0/kung/Cognitive-Inspired-View-Selection/modelnet_32_60_1_23",
+                   default=str(STUDY_DATA_DIR / "modelnet_32_60_1_23"),
                    help="Root of modelnet_32_60_1_23 (per-class subfolders).")
     p.add_argument("--split", default="test")
     p.add_argument("--per_cls_instances", type=int, default=25)
