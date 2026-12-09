@@ -1,4 +1,4 @@
-"""Reproduce Figure 5 and Supplementary Figure 5 from archived test outcomes."""
+"""Reproduce the planned loss comparison and the exploratory accuracy comparisons in Figure 5."""
 from pathlib import Path
 
 import matplotlib as mpl
@@ -12,21 +12,23 @@ CONDITIONS = ["early", "late_cluster", "late_spread"]
 ROWS = ["New to categories", "Prior category training", "Difference between gains"]
 
 
-def contrasts(observations):
+def contrasts(observations, conditions=CONDITIONS, measure="accuracy_pct"):
     """Keep each training source, classifier initialization and test object paired."""
     objs = observations[["class_idx", "object_id"]].drop_duplicates().sort_values(["class_idx", "object_id"])
     assert len(objs) == 96 and (objs.groupby("class_idx").size() == 3).all()
     idx = pd.MultiIndex.from_product([range(5), range(3), objs.object_id],
                                      names=["source_seed", "recipient_seed", "object_id"])
-    scores = observations.pivot(index=idx.names, columns=["stage","condition"], values="accuracy_pct").loc[idx]
-    assert scores.shape == (1440, 8) and scores.notna().all().all()
+    scores = observations.pivot(index=idx.names, columns=["stage","condition"], values=measure).loc[idx]
+    assert scores.shape == (1440, 2*(len(conditions)+1)) and scores.notna().all().all()
+    if measure == "loss":
+        scores = -scores  # A lower loss is a gain.
     rng = np.random.default_rng(20260916)
     n = 20000
     sr = rng.integers(5, size=(n,5))
     ri = rng.integers(3, size=(n,3))
     ob = (3*np.arange(32)[None,:,None] + rng.integers(3, size=(n,32,3))).reshape(n,96)
     out = []
-    for condition in CONDITIONS:
+    for condition in conditions:
         gains = [(scores[stage,condition]-scores[stage,"late"]).to_numpy().reshape(5,3,96) for stage in (0,30)]
         for group, cell in zip(ROWS, [*gains, gains[0]-gains[1]]):
             boot = np.empty(n)
@@ -38,41 +40,40 @@ def contrasts(observations):
     return pd.DataFrame(out,columns=["training_set_in_place_of_late","comparison","estimate_pp","lower95_pp","upper95_pp"])
 
 
-def plot(data):
-    """The main and supplementary figures use the same axes and paired estimates."""
-    mpl.rcParams.update({"font.family":"DejaVu Sans", "font.size":10, "pdf.fonttype":42, "svg.fonttype":"none"})
-    styles = {"early": ("#273f53", "o", 0, "Early selections"),
-              "late_cluster": ("#346b91", "o", 0.11, "Closely spaced views"),
-              "late_spread": ("#ab5528", "s", -0.11, "Widely spaced views")}
-    for name, conditions, axis_label in [
-        ("figure_5", ["early"], "Accuracy with early minus late selections (percentage points)"),
-        ("supplementary_5", ["late_cluster", "late_spread"],
-         "Accuracy with replacements minus late selections (percentage points)"),
+def plot(data, planned):
+    """Each column has its own scale. The three rows compare the same learner stages."""
+    assert list(planned.comparison.astype(str)) == ["0", "30", "interaction"]
+    mpl.rcParams.update({"font.family":"DejaVu Sans", "font.size":8, "pdf.fonttype":42, "svg.fonttype":"none"})
+    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.35), sharey=True)
+    fig.subplots_adjust(left=.192, right=.982, bottom=.26, top=.73, wspace=.30)
+    def points(ax, values, lo, hi, offset=0, color="#244761", marker="o", label=None):
+        ax.errorbar(values, np.array([2.,1.,0.])+offset, xerr=[values-lo,hi-values],
+                    fmt=marker, lw=1.25, ms=4, color=color, capsize=2.5, label=label)
+    points(axes[0],planned.estimate,planned.lower95,planned.upper95)
+    for i, key, offset, color, marker, label in [
+        (1,"early",0,"#244761","o","Early choices"),
+        (2,"late_cluster",.12,"#346b91","o","Close"),
+        (2,"late_spread",-.12,"#aa5028","s","Wide"),
     ]:
-        fig, ax = plt.subplots(figsize=(6.55, 2.88))
-        fig.subplots_adjust(left=.302, right=.97, top=.80 if len(conditions)>1 else .93, bottom=.25)
-        ax.axvline(0, color="#7a7a7a", lw=.9, zorder=1)
-        ax.axhline(.48, color="#cbcbcb", lw=.75)
-        for condition in conditions:
-            rows = data[data.training_set_in_place_of_late == condition].set_index("comparison").loc[ROWS]
-            mean = rows.estimate_pp.to_numpy()
-            errors = [mean-rows.lower95_pp.to_numpy(), rows.upper95_pp.to_numpy()-mean]
-            color, marker, offset, label = styles[condition]
-            ax.errorbar(mean, np.array([2.,1.,0.])+offset, xerr=errors, fmt=marker,
-                        color=color, lw=1.4, markersize=5, capsize=3, label=label, zorder=3)
-        ax.set(xlim=(-5.5,10.5), ylim=(-.48,2.48), xticks=[-5,0,5,10],
-               yticks=[2,1,0], yticklabels=["Beginners", "Prior category training",
-               "Gain for beginners minus\ngain after prior training"])
-        ax.tick_params(axis="y", length=0, pad=8)
+        rows = data[data.training_set_in_place_of_late == key].set_index("comparison").loc[ROWS]
+        points(axes[i],rows.estimate_pp,rows.lower95_pp,rows.upper95_pp,offset,color,marker,label)
+    for ax, title, xlabel, letter in zip(axes,
+            ["Early vs late choices","Early vs late choices","Replacements vs late"],
+            ["Loss advantage at 20 epochs\n(nats)", "Accuracy at 100 epochs\n(percentage-point gain)", "Accuracy at 100 epochs\n(percentage-point gain)"], "abc"):
+        ax.axvline(0,color="#777777",lw=.8,zorder=0)
+        ax.axhline(.5,color="#d3d3d3",lw=.6,zorder=0)
+        ax.set(ylim=(-.5,2.5),title=title,xlabel=xlabel)
+        ax.tick_params(axis="y",length=0)
         ax.spines[["top","right","left"]].set_visible(False)
-        ax.spines["bottom"].set_color("#999999")
-        if len(conditions)>1:
-            ax.legend(loc="lower center", bbox_to_anchor=(.48,1.06), ncol=2, frameon=False,
-                      fontsize=9, handlelength=1, columnspacing=1.3)
-        fig.text(.5,.065,axis_label,ha="center",fontsize=10)
-        for ext in ["png","svg","pdf"]:
-            fig.savefig(HERE.parent/"figures"/(name+"."+ext), dpi=380, facecolor="white")
-        plt.close(fig)
+        ax.text(-.035,1.23,f"({letter})",transform=ax.transAxes,weight="bold")
+    axes[0].set(yticks=[2,1,0],yticklabels=["Beginners","Prior training","Difference\nbetween stages"],xlim=(-.165,.26),xticks=[-.1,0,.1,.2])
+    for ax in axes[1:]:
+        ax.set(xlim=(-5.5,10.5),xticks=[-5,0,5,10])
+    axes[2].legend(frameon=False,loc="lower center",bbox_to_anchor=(.57,1.15),ncol=2,fontsize=7,
+                   handlelength=.9,columnspacing=.8)
+    for ext in ["png","svg","pdf"]:
+        fig.savefig(HERE.parent/"figures"/f"figure_5.{ext}",dpi=380,facecolor="white")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -81,4 +82,8 @@ if __name__ == "__main__":
     saved = pd.read_excel(BOOK,sheet_name="Figure 5 plotted values")
     assert calculated.iloc[:,:2].equals(saved.iloc[:,:2])
     np.testing.assert_allclose(calculated.iloc[:,2:],saved.iloc[:,2:],atol=1e-10)
-    plot(calculated)
+    planned = pd.read_excel(BOOK, sheet_name="Planned loss contrast")
+    losses = pd.read_excel(BOOK, sheet_name="20 epoch paired loss")
+    primary = contrasts(losses, conditions=["early"], measure="loss")
+    np.testing.assert_allclose(primary.iloc[:,2:], planned.iloc[:,1:], atol=1e-10)
+    plot(calculated, planned)

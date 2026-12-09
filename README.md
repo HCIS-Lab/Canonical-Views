@@ -4,7 +4,7 @@ This repository accompanies a study of how an active vision model learns to choo
 
 ## Reproduce the figures
 
-The included figure source data are sufficient to draw the five main figures, four Extended Data figures and five supplementary figures on a CPU. From the repository root, use Python 3.11 in a new environment:
+The included figure source data are sufficient to draw the five main figures, four Extended Data figures and four supplementary figures on a CPU. From the repository root, use Python 3.11 in a new environment:
 
 ```sh
 python3.11 -m venv .venv
@@ -13,15 +13,15 @@ python -m pip install -r paper/requirements-figures.txt
 python paper/render_figures.py
 ```
 
-To draw a single figure, run its script with the same interpreter. For example, `python paper/scripts/plot_figure_3.py` writes the shape-cue figure to `paper/figures/`. All scripts place their output in that directory. Two scripts each draw a pair of figures that share an analysis.
+To draw a single figure, run its script with the same interpreter. For example, `python paper/scripts/plot_figure_3.py` writes the shape-cue figure to `paper/figures/`. All scripts place their output in that directory. The script for selected-view replacements also draws Supplementary Fig. 1.
 
 | Figure | Comparison | Script | Figure source data |
 | --- | --- | --- | --- |
-| Fig. 1 | Viewing directions and view families | [plot_figure_1.py](paper/scripts/plot_figure_1.py) | [TEN_RUN_TRAJECTORIES.csv](paper/source_data/TEN_RUN_TRAJECTORIES.csv), [E20_E21_trajectories.csv](paper/source_data/E20_E21_trajectories.csv), [object_examples](paper/source_data/object_examples) |
+| Fig. 1 | Viewing directions and view families | [plot_figure_1.py](paper/scripts/plot_figure_1.py) | [TEN_RUN_TRAJECTORIES.csv](paper/source_data/TEN_RUN_TRAJECTORIES.csv), [E20_E21_trajectories.csv](paper/source_data/E20_E21_trajectories.csv), [object_examples](paper/source_data/object_examples), [camera-group counts](paper/source_data/held_out_camera_counts.csv) |
 | Fig. 2 | Single-image and multiview selections | [plot_figure_2.py](paper/scripts/plot_figure_2.py) | [Source_Data_Figure_2.xlsx](paper/source_data/Source_Data_Figure_2.xlsx) |
 | Fig. 3 | Shape cues in selected views | [plot_figure_3.py](paper/scripts/plot_figure_3.py) | [Source_Data_Figure_3.xlsx](paper/source_data/Source_Data_Figure_3.xlsx) |
 | Fig. 4 | Recognition with restricted training views | [plot_figure_4.py](paper/scripts/plot_figure_4.py) | [E27_E29_trajectories.csv](paper/source_data/E27_E29_trajectories.csv) |
-| Fig. 5 | Learning from early and late selections | [plot_figure_5.py](paper/scripts/plot_figure_5.py) | [Source_Data_Figure_5.xlsx](paper/source_data/Source_Data_Figure_5.xlsx) |
+| Fig. 5 | Learning from early, late and replacement views | [plot_figure_5.py](paper/scripts/plot_figure_5.py) | [Source_Data_Figure_5.xlsx](paper/source_data/Source_Data_Figure_5.xlsx) |
 | Extended Data Fig. 1 | Replacing selected views | [plot_replacement_scores.py](paper/scripts/plot_replacement_scores.py) | [replacement_runs.csv](paper/source_data/replacement_runs.csv) |
 | Extended Data Fig. 2 | Category probability after replacement | [plot_replacement_probabilities.py](paper/scripts/plot_replacement_probabilities.py) | [replacement_probability_summary.csv](paper/source_data/replacement_probability_summary.csv), [replacement_probability_by_model.csv](paper/source_data/replacement_probability_by_model.csv) |
 | Extended Data Fig. 3 | Learning and recognition from saved selections | [plot_selection_learning.py](paper/scripts/plot_selection_learning.py) | [e18_source_learning_curves.csv](paper/source_data/e18_source_learning_curves.csv), [e18_source_recognizer_scores.csv](paper/source_data/e18_source_recognizer_scores.csv) |
@@ -30,7 +30,6 @@ To draw a single figure, run its script with the same interpreter. For example, 
 | Supplementary Fig. 2 | Exchanging selected image sets | [plot_exchanged_sets.py](paper/scripts/plot_exchanged_sets.py) | [E30_run_cell_means.csv](paper/source_data/E30_run_cell_means.csv) |
 | Supplementary Fig. 3 | Recognition after adding a view | [plot_added_views.py](paper/scripts/plot_added_views.py) | [e22_run_contrasts.csv](paper/source_data/e22_run_contrasts.csv), [added_view_contrast.json](paper/source_data/added_view_contrast.json) |
 | Supplementary Fig. 4 | MOCHI shape judgments | [plot_mochi.py](paper/scripts/plot_mochi.py) | [E28_by_run.csv](paper/source_data/E28_by_run.csv) |
-| Supplementary Fig. 5 | View-type-matched replacements | [plot_figure_5.py](paper/scripts/plot_figure_5.py) | [Source_Data_Figure_5.xlsx](paper/source_data/Source_Data_Figure_5.xlsx) |
 
 ## Training and analysis
 
@@ -44,4 +43,4 @@ The study code carries the [HCIS Lab MIT license](LICENSE). The active view-sele
 
 The [human_multiview-main directory](human_multiview-main/) includes code from Tyler Bonnen, Jitendra Malik and Angjoo Kanazawa’s [Human-level 3D shape perception emerges from multi-view learning](https://arxiv.org/abs/2602.17650), together with study-specific evaluation scripts. Its [original MIT copyright notice](human_multiview-main/LICENSE) is retained. The [upstream repository](https://github.com/tzler/human_multiview) documents the original evaluation and the MOCHI benchmark. Third-party datasets retain their original terms.
 
-The software citation for this review version is in [CITATION.cff](CITATION.cff). Version `2026.12-rc1` identifies the submission candidate. Use the commit permalink to identify the exact snapshot while the draft is under review.
+The software citation for this review version is in [CITATION.cff](CITATION.cff). Version `2026.12-rc2` identifies the submission candidate. Use the commit permalink to identify the exact snapshot while the draft is under review.

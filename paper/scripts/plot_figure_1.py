@@ -55,8 +55,8 @@ free['expanded_family']=free.expanded+free['Expanded-like'];free['foreshortened_
 # Fig 1: actual supplied object examples, multiview feedback and measured trajectories.
 current='figure_1';fig=plt.figure(figsize=(8.3,8.7));gs=fig.add_gridspec(4,2,height_ratios=[1.12,1.15,1.3,1.3],hspace=.85,wspace=.45)
 asset=json.loads((AS/'object_examples.json').read_text())
-a=fig.add_subplot(gs[0,:]);a.axis('off');tag(a,'a');a.set_title('Same object, different views',loc='left',pad=12)
-a.text(-.13,.97,'Camera\ndirection',ha='left',va='top',fontweight='bold',fontsize=8,transform=a.transAxes)
+a=fig.add_subplot(gs[0,:]);a.axis('off');tag(a,'a');a.set_title('Example camera directions and view types for one car',loc='left',pad=12)
+a.text(-.13,.97,'Camera for\nthis image',ha='left',va='top',fontweight='bold',fontsize=8,transform=a.transAxes)
 a.text(-.13,-.03,'View type',ha='left',va='top',fontweight='bold',fontsize=8,transform=a.transAxes)
 for i,v in enumerate(asset['views']):
  example=np.asarray(Image.open(AS/v['file']).convert('RGB')); x0,y0,x1,y1=asset['display_viewport']['pixel_bounds'];example=example[y0:y1,x0:x1];sub=a.inset_axes([i/5+.04,.12,.12,.65]);sub.imshow(example,interpolation='none');sub.axis('off')
@@ -80,10 +80,24 @@ for column,(data,title) in enumerate([(corrected[corrected.condition=='free'],'R
  for metric,label,color,prior in [('planar_share_pct','Straight-on',C[0],6/114),('near_planar_share_pct','Nearby',C[1],24/114)]:
   curve(c,data,'epoch',metric,label,color);c.axhline(prior*100,color=color,ls=':',lw=1)
  c.set_xticks([1,25,50,75,100]);c.set_ylabel('Selected views (%)');c.set_ylim(0,75);c.legend(loc='upper left',ncol=2,frameon=False,fontsize=7)
-e=fig.add_subplot(gs[3,0],label='e');tag(e,'e');e.set_title('ResNet-18: view families',loc='left')
-for m,l,col,p in [('expanded_family','Expanded family',C[0],19.5285),('foreshortened_family','Foreshortened family',TC[2],13.6294),('Remainder','Remainder',C[4],66.8421)]:
- curve(e,free,'training_epoch',m,l,col,100);e.axhline(p,color=col,ls=':',lw=.8)
-e.set_ylabel('Selected views (%)');e.set_ylim(0,100);e.legend(fontsize=7,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.38),ncol=1,handlelength=1.5,labelspacing=.35)
+# Within the same 30 cameras, the end-facing views are the complement of the expanded family.
+free['matched_end'] = (free.planar_share_pct + free.near_planar_share_pct) / 100 - free.expanded_family
+assert free.matched_end.min() >= -1e-10
+availability = pd.read_csv(D/'held_out_camera_counts.csv')
+matched = availability[availability.camera_group.isin(['straight-on', 'nearby'])]
+is_expanded = matched.view_type.isin(['expanded','expanded-like'])
+n_length = matched.loc[is_expanded,'count'].sum()
+n_end = matched.loc[~is_expanded,'count'].sum()
+n_images = availability['count'].sum()
+e=fig.add_subplot(gs[3,0],label='e');tag(e,'e');e.set_title('ResNet-18: same 30 camera angles',loc='left')
+for key,label,color,count,style in [
+    ('expanded_family','Length-exposing',C[0],n_length,'-'),
+    ('matched_end','End-facing',TC[2],n_end,'--'),
+]:
+    curve(e,free,'training_epoch',key,label,color,100,ls=style)
+    e.axhline(100*count/n_images,color=color,ls=':',lw=.8)
+e.set_ylabel('Share of all choices (%)');e.set_ylim(0,75)
+e.legend(fontsize=7,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.38),ncol=1)
 f=fig.add_subplot(gs[3,1],label='f');tag(f,'f');f.set_title('ResNet-18: five view types',loc='left')
 for m,l,col in zip(M,F,C):curve(f,free,'training_epoch',m,l,col,100,band=False)
 f.set_ylim(0,90);f.set_ylabel('Selected views (%)');f.legend(fontsize=7,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.38),ncol=2,columnspacing=.8,handlelength=1.4,labelspacing=.35)
