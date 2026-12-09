@@ -10,8 +10,6 @@ ARCHIVE_ROOT = Path(os.environ.get("CANONICAL_VIEWS_ARCHIVE", Path(__file__).res
 from collections import defaultdict, Counter
 import csv, gzip, io, json, tarfile, statistics, hashlib
 
-import os
-
 STUDY_DATA_DIR = Path(os.environ.get("CANONICAL_VIEWS_DATA", Path(__file__).resolve().parents[3] / "data")).expanduser()
 
 

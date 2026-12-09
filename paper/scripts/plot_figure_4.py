@@ -54,6 +54,6 @@ def main():
     (a.output/'figure_4_build.json').write_text(json.dumps({'source':str(a.data),'conditions':conditions,'n_runs_each':3,
         'epochs':100,'center':'mean','bands':'sample standard deviation','smoothing':False,'width_mm':175,
         'color_and_shape_redundancy':True,'new_training_or_inference':False},indent=2)+'\n')
-    print('Exported Figure 3 with all five conditions, 15 runs and 100 epochs.')
+    print('Exported Figure 4 with all five conditions, 15 runs and 100 epochs.')
 
 if __name__=='__main__':main()
