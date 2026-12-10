@@ -18,7 +18,7 @@ def tag(axis,letter):
     axis.text(-.13,1.09,letter,transform=axis.transAxes,fontsize=12,fontweight="bold",va="bottom")
 
 def save(fig,name):
-    fig.text(.5,1.065,"Original selection-learning rule (Methods)",ha="center",fontsize=9,color="#444")
+    fig.text(.5,1.065,"All-camera learning rule (Methods)",ha="center",fontsize=9,color="#444")
     export_figure(fig,O,name)
     plt.close(fig)
 
