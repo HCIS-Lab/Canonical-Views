@@ -1,0 +1,5 @@
+Measure,Mean [crossed run/object 95% interval],Descriptive run-only 95% interval
+Category-loss reduction,"-0.01269 [-0.03325, 0.00725]","[-0.02508, -0.00030]"
+Correct-category probability gain,"-0.09047 [-0.59635, 0.44740]","[-0.66463, 0.48370]"
+Discounted two-choice return,"-0.01175 [-0.03048, 0.00638]","[-0.02411, 0.00062]"
+Selector-predicted value,"0.01612 [-0.00180, 0.03295]","[-0.00937, 0.04161]"

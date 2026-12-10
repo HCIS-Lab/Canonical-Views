@@ -17,9 +17,9 @@ def save(fig,name):
 s=pd.read_csv(D/'replacement_probability_summary.csv');m=pd.read_csv(D/'replacement_probability_by_model.csv')
 families=['expanded','expanded_like','foreshortened','foreshortened_like','remainder']
 labels=['Expanded','Expanded-like','Foreshortened','Foreshortened-like','Remainder']
-fig,axs=plt.subplots(3,1,figsize=(8.3,8.8))
+fig,axs=plt.subplots(2,1,figsize=(8.3,6.15))
 fig.subplots_adjust(left=.25,right=.97,top=.97,bottom=.11,hspace=.60)
-for ax,(k,scale,title,xlabel) in zip(axs,[('probability_difference',100,'a   Correct-category probability','Selected minus substituted set (percentage points)'),('correctness_difference',100,'b   Classification accuracy','Selected minus substituted set (percentage points)'),('loss_increase',1,'c   Category cross-entropy','Substituted minus selected set (nats)')]):
+for ax,(k,scale,title,xlabel) in zip(axs,[('probability_difference',100,'a   Correct-category probability','Selected minus substituted set (percentage points)'),('correctness_difference',100,'b   Classification accuracy','Selected minus substituted set (percentage points)')]):
     for i,f in enumerate(families):
         r=s[(s.family==f)&(s.metric==k)].iloc[0]
         vals=m[(m.family==f)&(m.metric==k)].sort_values('model_index').value.to_numpy()*scale

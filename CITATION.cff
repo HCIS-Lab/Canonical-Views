@@ -5,5 +5,5 @@ type: software
 authors:
   - name: "HCIS Lab"
 repository-code: "https://github.com/HCIS-Lab/Canonical-Views"
-version: "2026.12-rc3"
+version: "2026.12-rc4"
 license: MIT

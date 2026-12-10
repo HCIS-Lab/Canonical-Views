@@ -28,7 +28,7 @@ To draw a single figure, run its script with the same interpreter. For example, 
 | Extended Data Fig. 4 | Earlier and final choices on held-out objects | [plot_view_choices.py](paper/scripts/plot_view_choices.py) | [record_37_estimates.csv](paper/source_data/record_37_estimates.csv), [record_38_estimates.csv](paper/source_data/record_38_estimates.csv) |
 | Supplementary Fig. 1 | Shape cues and the effect of replacement | [plot_replacement_scores.py](paper/scripts/plot_replacement_scores.py) | [replacement_correlations.csv](paper/source_data/replacement_correlations.csv) |
 | Supplementary Fig. 2 | Exchanging selected image sets | [plot_exchanged_sets.py](paper/scripts/plot_exchanged_sets.py) | [E30_run_cell_means.csv](paper/source_data/E30_run_cell_means.csv) |
-| Supplementary Fig. 3 | Recognition after adding a view | [plot_added_views.py](paper/scripts/plot_added_views.py) | [e22_run_contrasts.csv](paper/source_data/e22_run_contrasts.csv), [added_view_contrast.json](paper/source_data/added_view_contrast.json) |
+| Supplementary Fig. 3 | Recognition after adding a view | [plot_added_views.py](paper/scripts/plot_added_views.py) | [e22_run_contrasts.csv](paper/source_data/e22_run_contrasts.csv), [added_view_outcomes.csv](paper/source_data/added_view_outcomes.csv) |
 | Supplementary Fig. 4 | MOCHI shape judgments | [plot_mochi.py](paper/scripts/plot_mochi.py) | [E28_by_run.csv](paper/source_data/E28_by_run.csv) |
 
 ## Training and analysis
@@ -43,4 +43,4 @@ The study code carries the [HCIS Lab MIT license](LICENSE). The active view-sele
 
 The [human_multiview-main directory](human_multiview-main/) includes code from Tyler Bonnen, Jitendra Malik and Angjoo Kanazawa’s [Human-level 3D shape perception emerges from multi-view learning](https://arxiv.org/abs/2602.17650), together with study-specific evaluation scripts. Its [original MIT copyright notice](human_multiview-main/LICENSE) is retained. The [upstream repository](https://github.com/tzler/human_multiview) documents the original evaluation and the MOCHI benchmark. Third-party datasets retain their original terms.
 
-The software citation for this review version is in [CITATION.cff](CITATION.cff). Version `2026.12-rc3` identifies the submission candidate. Use the commit permalink to identify the exact snapshot while the draft is under review.
+The software citation for this review version is in [CITATION.cff](CITATION.cff). Version `2026.12-rc4` identifies the submission candidate. Use the commit permalink to identify the exact snapshot while the draft is under review.

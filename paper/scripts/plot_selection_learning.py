@@ -21,17 +21,16 @@ def save(fig,out,name):
  plt.close(fig)
 ss=pd.read_csv(D/'e18_source_learning_curves.csv')
 source=pd.read_csv(D/'e18_source_recognizer_scores.csv')
-fig,axs=plt.subplots(3,2,figsize=(8.4,8.7));fig.subplots_adjust(left=.10,right=.98,bottom=.11,top=.95,wspace=.35,hspace=.55)
+fig,axs=plt.subplots(2,2,figsize=(8.4,6.1));fig.subplots_adjust(left=.10,right=.98,bottom=.11,top=.95,wspace=.35,hspace=.55)
 for col,stage in enumerate([0,30]):
- for row,metric in enumerate(['accuracy_pct','loss']):
-  ax=axs[row,col]
-  for ci,(c,color,lab) in enumerate(zip(COND,COL,LABEL)):
-   z=ss[(ss.stage==stage)&(ss.condition==c)].groupby('epoch')[metric].mean()
-   ax.plot(z.index,z.values,color=color,lw=1.5,ls=STYLES[ci],marker=MARKERS[ci],ms=2.2,label=lab)
-  ax.set_xlabel('Additional training epoch');ax.set_xlim(0,100);ax.set_xticks([0,20,40,60,80,100]);ax.set_ylabel('Accuracy (%)' if row==0 else 'Cross-entropy')
-  ax.set_ylim((0,75) if row==0 else (1.1,4.1))
-  clean(ax,'abcd'[row*2+col],('New classifier' if stage==0 else 'After 30 epochs on random views'))
-for ax,ep,letter in zip(axs[2],[10,100],['e','f']):
+ ax=axs[0,col]
+ for ci,(c,color,lab) in enumerate(zip(COND,COL,LABEL)):
+  z=ss[(ss.stage==stage)&(ss.condition==c)].groupby('epoch')['accuracy_pct'].mean()
+  ax.plot(z.index,z.values,color=color,lw=1.5,ls=STYLES[ci],marker=MARKERS[ci],ms=2.2,label=lab)
+ ax.set_xlabel('Additional training epoch');ax.set_xlim(0,100);ax.set_xticks([0,20,40,60,80,100]);ax.set_ylabel('Accuracy (%)')
+ ax.set_ylim(0,75)
+ clean(ax,'ab'[col],('New classifier' if stage==0 else 'After 30 epochs on random views'))
+for ax,ep,letter in zip(axs[1],[10,100],['c','d']):
  z=source[source.source_epoch==ep].groupby(['source_seed','condition']).accuracy_pct.mean().unstack()
  for s in range(5):ax.plot(range(4),z.loc[s,COND[:4]],color='#c7c7c7',lw=.7)
  for x,c in enumerate(COND[:4]):ax.scatter([x]*5,z[c],color=COL[x],s=13,zorder=3)
