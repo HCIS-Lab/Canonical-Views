@@ -43,4 +43,4 @@ The study code carries the [HCIS Lab MIT license](LICENSE). The active view-sele
 
 The [human_multiview-main directory](human_multiview-main/) includes code from Tyler Bonnen, Jitendra Malik and Angjoo Kanazawa’s [Human-level 3D shape perception emerges from multi-view learning](https://arxiv.org/abs/2602.17650), together with study-specific evaluation scripts. Its [original MIT copyright notice](human_multiview-main/LICENSE) is retained. The [upstream repository](https://github.com/tzler/human_multiview) documents the original evaluation and the MOCHI benchmark. Third-party datasets retain their original terms.
 
-The software citation for this review version is in [CITATION.cff](CITATION.cff). Version `2026.12-rc4` identifies the submission candidate. Use the commit permalink to identify the exact snapshot while the draft is under review.
+The software citation for this review version is in [CITATION.cff](CITATION.cff). Version `2026.12-rc5` identifies the submission candidate. Use the commit permalink to identify the exact snapshot while the draft is under review.

@@ -29,7 +29,7 @@ for col,stage in enumerate([0,30]):
   ax.plot(z.index,z.values,color=color,lw=1.5,ls=STYLES[ci],marker=MARKERS[ci],ms=2.2,label=lab)
  ax.set_xlabel('Additional training epoch');ax.set_xlim(0,100);ax.set_xticks([0,20,40,60,80,100]);ax.set_ylabel('Accuracy (%)')
  ax.set_ylim(0,75)
- clean(ax,'ab'[col],('New classifier' if stage==0 else 'After 30 epochs on random views'))
+ clean(ax,'ab'[col],('New to the categories' if stage==0 else 'After 30 epochs on random views'))
 for ax,ep,letter in zip(axs[1],[10,100],['c','d']):
  z=source[source.source_epoch==ep].groupby(['source_seed','condition']).accuracy_pct.mean().unstack()
  for s in range(5):ax.plot(range(4),z.loc[s,COND[:4]],color='#c7c7c7',lw=.7)
