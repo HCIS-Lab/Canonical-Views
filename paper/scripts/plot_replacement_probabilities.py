@@ -1,32 +1,64 @@
-from plot_paths import DATA as D, FIGURES as O, export_figure
-import json
+"""Render Extended Data Fig. 2 from the archived measurements."""
+from plot_paths import DATA
+from extended_data_style import title, save, TYPE_KEYS, TYPES, RUN_SHAPES
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.titlesize':11,
- 'axes.labelsize':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'svg.fonttype':'none'})
-blue='#0072B2';orange='#C45000';gray='#666666';markers=['o','s','^','D','v']
-def save(fig,name):
-    export_figure(fig,O,name)
-    plt.close(fig)
 
-# ED10: three newly evaluated outcome scales; original raw-score plots remain ED1.
-s=pd.read_csv(D/'replacement_probability_summary.csv');m=pd.read_csv(D/'replacement_probability_by_model.csv')
-families=['expanded','expanded_like','foreshortened','foreshortened_like','remainder']
-labels=['Expanded','Expanded-like','Foreshortened','Foreshortened-like','Remainder']
-fig,axs=plt.subplots(3,1,figsize=(8.3,8.8))
-fig.subplots_adjust(left=.25,right=.97,top=.97,bottom=.11,hspace=.60)
-for ax,(k,scale,title,xlabel) in zip(axs,[('probability_difference',100,'a   Correct-category probability','Selected minus substituted set (percentage points)'),('correctness_difference',100,'b   Classification accuracy','Selected minus substituted set (percentage points)'),('loss_increase',1,'c   Category cross-entropy','Substituted minus selected set (nats)')]):
-    for i,f in enumerate(families):
-        r=s[(s.family==f)&(s.metric==k)].iloc[0]
-        vals=m[(m.family==f)&(m.metric==k)].sort_values('model_index').value.to_numpy()*scale
-        for j,v in enumerate(vals):ax.plot(v,i+(j-2)*.055,marker=markers[j],ms=4,color=gray,ls='')
-        mean=r['mean']*scale;lo=r.ci95_low*scale;hi=r.ci95_high*scale
-        ax.errorbar(mean,i+.21,xerr=[[mean-lo],[hi-mean]],fmt='D',ms=5,color=blue,capsize=3,lw=1.3)
-    ax.axvline(0,ls=':',color=gray,lw=1)
-    ax.set_yticks(range(5),labels);ax.invert_yaxis();ax.set_xlabel(xlabel);ax.set_title(title,loc='left')
-fig.text(.25,.025,'Gray symbols: five individual models\nBlue diamonds and bars: mean and exploratory 95% interval',fontsize=9)
-save(fig,'extended_data_2')
+def probability_changes():
+    summary = pd.read_csv(DATA / "replacement_probability_summary.csv")
+    runs = pd.read_csv(DATA / "replacement_probability_by_model.csv")
+    fig, axes = plt.subplots(2, 1, figsize=(6.5, 5.1))
+    fig.subplots_adjust(left=0.172, right=0.982, bottom=0.098, top=0.944, hspace=0.49)
+    for ax, measure, heading, letter in zip(
+        axes,
+        ["probability_difference", "correctness_difference"],
+        ["Correct-category probability", "Recognition accuracy"],
+        "ab",
+    ):
+        for row, kind in enumerate(TYPE_KEYS):
+            vals = (
+                runs.loc[(runs.family == kind) & (runs.metric == measure)]
+                .sort_values("model_index")
+                .value.to_numpy()
+                * 100
+            )
+            est = summary.loc[
+                (summary.family == kind) & (summary.metric == measure)
+            ].iloc[0]
+            mean, lo, hi = 100 * est[["mean", "ci95_low", "ci95_high"]].to_numpy(
+                dtype=float
+            )
+            assert len(vals) == 5 and np.isclose(vals.mean(), mean)
+            for j, val in enumerate(vals):
+                ax.plot(
+                    val,
+                    row - 0.165 + (j - 2) * 0.052,
+                    marker=RUN_SHAPES[j],
+                    ms=3.7,
+                    color="#626262",
+                    ls="none",
+                )
+            ax.errorbar(
+                mean,
+                row + 0.215,
+                xerr=[[mean - lo], [hi - mean]],
+                fmt="D",
+                ms=4,
+                color="#0072B2",
+                lw=1.15,
+                capsize=2.3,
+            )
+        ax.set_yticks(range(5), TYPES)
+        ax.axvline(0, ls=":", color="#666666", lw=1, zorder=0)
+        ax.set_ylim(4.53, -0.49)
+        ax.set_xlim(-2.08, 3.28)
+        ax.set_xticks([-2, -1, 0, 1, 2, 3])
+        ax.set_xlabel("Selected minus replacement (percentage points)")
+        title(ax, letter, heading)
+    save(fig, 2)
+
+
+if __name__ == "__main__":
+    probability_changes()

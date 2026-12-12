@@ -1,3 +1,5 @@
+> **Historical review version.** These instructions retain the earlier figure numbers. Use the [current figure guide](../README.md#reproduce-the-figures) to reproduce the manuscript and supplement.
+
 # E18 reporting update — September 16, 2026
 
 No new training is required. The author has returned all 15 jobs, and the manuscript package already includes the completed audit and plots. These commands reproduce the reporting from the existing server outputs. They do not launch GPU training or overwrite models.
