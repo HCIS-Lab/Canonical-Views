@@ -1,3 +1,4 @@
+"""Supplementary Fig. 2 (Note 8). Accuracy on MOCHI."""
 from plot_paths import DATA as D, FIGURES as O, export_figure
 import pandas as pd
 import numpy as np
@@ -27,4 +28,4 @@ for ax,metric,lab,title,ylab in zip(axs,['raw_accuracy_pct','macro_chance_adjust
  ax.set_xticks(range(4),names);ax.set_ylabel(ylab);panel(ax,lab,title)
  ax.set_ylim((29,43) if lab=='a' else (-2,17))
 fig.legend(*axs[0].get_legend_handles_labels(),loc='upper center',ncol=2,frameon=False)
-finish(fig,'supplementary_4')
+finish(fig,'supplementary_2')

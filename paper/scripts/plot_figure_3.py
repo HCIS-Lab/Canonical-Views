@@ -1,13 +1,12 @@
 """Plot the 100-epoch Figure 3 trajectories from the distributed Excel workbook."""
-from pathlib import Path
+from plot_paths import DATA, FIGURES
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import pandas as pd
 
 def main():
-    here=Path(__file__).resolve().parent
-    book=here.parent/'source_data/Source_Data_Figure_3.xlsx'
+    book=DATA/'Source_Data_Figure_3.xlsx'
     observed=pd.read_excel(book,sheet_name=0)
     compared=pd.read_excel(book,sheet_name='View-family counts matched')
     shared=pd.read_excel(book,sheet_name='Shared camera frequencies')
@@ -43,5 +42,7 @@ def main():
     ax.text(-.23,1.06,'d',transform=ax.transAxes,fontsize=10,fontweight='bold')
     ax.tick_params(length=2.5,pad=2);ax.grid(axis='y',color='.89',lw=.5);ax.set_axisbelow(True)
     fig.legend(handles=[l1,l2,l3,l4],loc='upper center',bbox_to_anchor=(.505,1.005),ncol=2,frameon=False,fontsize=7.6,handlelength=2.4,columnspacing=1.8,labelspacing=.28)
-    out=here.parent/'figures';out.mkdir(parents=True,exist_ok=True);fig.savefig(out/'figure_3.png',dpi=410);fig.savefig(out/'figure_3.pdf');plt.close(fig)
+    fig.savefig(FIGURES / 'figure_3.png', dpi=410)
+    fig.savefig(FIGURES / 'figure_3.pdf')
+    plt.close(fig)
 if __name__=='__main__':main()

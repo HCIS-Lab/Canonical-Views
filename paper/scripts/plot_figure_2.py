@@ -7,6 +7,7 @@ matplotlib, numpy, pandas and openpyxl.
 """
 import argparse
 from pathlib import Path
+from plot_paths import FIGURES
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -161,7 +162,7 @@ def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workbook", type=Path, default=here.parent / "source_data/Source_Data_Figure_2.xlsx")
-    parser.add_argument("--out-dir", type=Path, default=here.parent / "figures")
+    parser.add_argument("--out-dir", type=Path, default=FIGURES)
     parser.add_argument("--svg", action="store_true", help="Also write an editable SVG.")
     args = parser.parse_args()
     fig = make_figure(*load_curves(args.workbook))

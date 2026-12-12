@@ -1,3 +1,5 @@
+> **Historical review version.** These instructions retain the earlier figure numbers. Use the [current figure guide](../README.md#reproduce-the-figures) to reproduce the manuscript and supplement.
+
 # Paper review figures — September 14, 2026 polished revision
 
 Rebuilds 17 main, Extended Data and Supplementary figures from the audited CSV files. It performs no model training or inference. Requires Python 3, NumPy, pandas, Matplotlib and Pillow.
