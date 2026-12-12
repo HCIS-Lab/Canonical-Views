@@ -1,6 +1,8 @@
+> **Historical review version.** These instructions retain the earlier figure numbers. Use the [current figure guide](../README.md#reproduce-the-figures) to reproduce the manuscript and supplement.
+
 # Paper figure presentation update — 16 September 2026
 
-These scripts rebuild the review figures from audited source tables. They do not train or evaluate models, and the scientific values and uncertainty definitions are unchanged. Run counts mean separate training runs, not objects or test repeats. The current paper uses the main cohort for Figures 1, 3, 4 and the earlier cohort for the explicitly labeled secondary analyses.
+These scripts rebuild the review figures from audited source tables. They do not train or evaluate models, and the scientific values and uncertainty definitions are unchanged. Run counts mean separate training runs, not objects or test repeats. The September review uses the main cohort for Figures 1, 3, 4 and the earlier cohort for the explicitly labeled secondary analyses.
 
 New presentation: standardized view-type example labels, blue/orange/gray families, redundant markers/line styles, visible y ticks in every Figure 3 panel, and plain replay labels. Original source CSV field names are retained.
 

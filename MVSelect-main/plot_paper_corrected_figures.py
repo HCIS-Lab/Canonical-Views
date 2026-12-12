@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild review figures from the audited, portable source_data CSV directory.
+"""Historical review plots. For current numbers and panels use paper/render_figures.py.
+
+Rebuild review figures from the audited, portable source_data CSV directory.
 No raw-data modification or model inference. Run with --data-dir and --output.
 """
 from pathlib import Path

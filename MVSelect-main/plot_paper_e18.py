@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Render E18 paper figures from independently audited CSVs; no new training.
+"""Historical review plots. For current numbers and panels use paper/render_figures.py.
+
+Render E18 paper figures from independently audited CSVs; no new training.
 
 python3 plot_paper_e18.py --data-root PATH_TO_DERIVED_CSVS --output figures
 """

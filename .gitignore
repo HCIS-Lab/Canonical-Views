@@ -41,3 +41,5 @@ MVSelect-main/2026-03-16 10:02:14.563331_meta.json
 # Local datasets and regenerated manuscript figures
 /data/
 /paper/figures/
+/.venv/
+/.venv-layout/

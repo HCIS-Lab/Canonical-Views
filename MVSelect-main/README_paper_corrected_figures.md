@@ -1,3 +1,5 @@
+> **Historical review version.** These instructions retain the earlier figure numbers. Use the [current figure guide](../README.md#reproduce-the-figures) to reproduce the manuscript and supplement.
+
 # Rebuild the September 15 corrected-cohort figures
 
 The accompanying plot_paper_corrected_figures.py generates 18 PNG/SVG figures from the supplied review source_data directory and original object-image assets. It is a CPU plotting utility; it does not load models, train, modify raw results or contact a server. Historical and corrected cohorts remain explicitly separated. The older plot_paper_review_figures.py still reproduces the historical review package.

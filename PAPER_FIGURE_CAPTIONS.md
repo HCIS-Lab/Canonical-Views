@@ -1,5 +1,7 @@
 # Figure Caption Catalog
 
+These are templates for exploratory analyses. See the [manuscript figure guide](README.md#reproduce-the-figures) for the current numbering and source files.
+
 These captions describe the default analyses and can be copied into a paper or
 adapted when a run uses non-default epochs, initial-camera counts, perturbation
 strengths, or experiment sets. Replace bracketed placeholders with the exact

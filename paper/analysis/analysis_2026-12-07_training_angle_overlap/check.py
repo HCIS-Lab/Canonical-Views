@@ -1,4 +1,4 @@
-"""Audit the actual training sets and endpoint predictions of the Figure 5 classifiers."""
+"""Audit the actual training sets and endpoint predictions of the recognition models in Supplementary Fig. 1 (Note 5)."""
 import csv
 import gzip
 import hashlib
