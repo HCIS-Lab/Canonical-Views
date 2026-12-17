@@ -12,7 +12,7 @@
         224
       ],
       "name": "Expanded",
-      "description": "Side-on planar example",
+      "description": "Side view (expanded)",
       "filename_metadata": {
         "elevation_degrees": -180,
         "azimuth_degrees": -90,
@@ -20,7 +20,8 @@
         "eye_degrees": 89.924,
         "planar_flag": true,
         "short_flag": false
-      }
+      },
+      "bounding_box_view": "Side view"
     },
     {
       "file": "a44fb2514e9ab51f79138cc3f6db7577_6_e-180.0_a-67.5_r0.0_eye67.447_upright92.702_like.png",
@@ -30,7 +31,7 @@
         224
       ],
       "name": "Expanded-like",
-      "description": "22.5\u00b0 from side-on",
+      "description": "Near-side view (expanded-like)",
       "filename_metadata": {
         "elevation_degrees": -180,
         "azimuth_degrees": -67.5,
@@ -38,7 +39,8 @@
         "planar_flag": false,
         "near_planar_flag": true,
         "short_flag": false
-      }
+      },
+      "bounding_box_view": "Near-side view"
     },
     {
       "file": "a44fb2514e9ab51f79138cc3f6db7577_9_e-180.0_a0.0_r0.0_eye2.496_upright-178.264_planar_short.png",
@@ -48,7 +50,7 @@
         224
       ],
       "name": "Foreshortened",
-      "description": "End-on planar example",
+      "description": "Side view (foreshortened)",
       "filename_metadata": {
         "elevation_degrees": -180,
         "azimuth_degrees": 0,
@@ -56,7 +58,8 @@
         "eye_degrees": 2.496,
         "planar_flag": true,
         "short_flag": true
-      }
+      },
+      "bounding_box_view": "Side view"
     },
     {
       "file": "a44fb2514e9ab51f79138cc3f6db7577_8_e-180.0_a-22.5_r0.0_eye22.556_upright96.516_short_like.png",
@@ -66,7 +69,7 @@
         224
       ],
       "name": "Foreshortened-like",
-      "description": "22.5\u00b0 from end-on",
+      "description": "Near-side view (foreshortened-like)",
       "filename_metadata": {
         "elevation_degrees": -180,
         "azimuth_degrees": -22.5,
@@ -74,7 +77,8 @@
         "planar_flag": false,
         "near_planar_flag": true,
         "short_flag": true
-      }
+      },
+      "bounding_box_view": "Near-side view"
     },
     {
       "file": "a44fb2514e9ab51f79138cc3f6db7577_7_e-180.0_a-45.0_r0.0_eye44.979_upright93.531.png",
@@ -84,7 +88,7 @@
         224
       ],
       "name": "Remainder",
-      "description": "Oblique example",
+      "description": "Other (remainder)",
       "filename_metadata": {
         "elevation_degrees": -180,
         "azimuth_degrees": -45,
@@ -92,7 +96,8 @@
         "eye_degrees": 44.979,
         "planar_flag": false,
         "short_flag": false
-      }
+      },
+      "bounding_box_view": "Other"
     }
   ],
   "display_viewport": {

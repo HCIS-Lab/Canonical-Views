@@ -1,4 +1,4 @@
-"""Render Extended Data Figure 4 from the two held-out comparisons in Note 7."""
+"""Render Supplementary Fig. 5 from the two held-out comparisons in Note 7."""
 from plot_paths import DATA, FIGURES as figdir
 import csv
 
@@ -47,7 +47,7 @@ axs[1].set(xlim=(-2,8),xticks=range(-2,9,2),xlabel='Expanded-family advantage in
 axs[1].axvline(0,color='#54575a',lw=.9,zorder=0)
 fig.legend([Line2D([],[],marker=markers[k],ls='none',color=colors[k]) for k in (10,100)],
            ['Epoch 10','Epoch 100'],ncol=2,loc='upper right',bbox_to_anchor=(.98,.995),frameon=False,columnspacing=1)
-for ext in ('png','pdf'): fig.savefig(figdir/f'extended_data_4.{ext}',dpi=400,facecolor='white')
+for ext in ('png','pdf'): fig.savefig(figdir/f'supplementary_5.{ext}',dpi=400,facecolor='white')
 wb=Workbook(); ws=wb.active; ws.title='Plotted contrasts'
 ws.append(['Panel','Measure','Epoch','Mean','Lower 95%','Upper 95%','Source file','Comparison','Source measure'])
 for row in rows:ws.append(row)
