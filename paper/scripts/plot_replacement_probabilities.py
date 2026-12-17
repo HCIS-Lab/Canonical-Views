@@ -1,6 +1,6 @@
-"""Render Extended Data Fig. 2 from the archived measurements."""
+"""Render Supplementary Fig. 4 from the archived measurements."""
 from plot_paths import DATA
-from extended_data_style import title, save, TYPE_KEYS, TYPES, RUN_SHAPES
+from supplementary_style import title, save, TYPE_KEYS, TYPES, RUN_SHAPES
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -57,7 +57,7 @@ def probability_changes():
         ax.set_xticks([-2, -1, 0, 1, 2, 3])
         ax.set_xlabel("Selected minus replacement (percentage points)")
         title(ax, letter, heading)
-    save(fig, 2)
+    save(fig, 4)
 
 
 if __name__ == "__main__":

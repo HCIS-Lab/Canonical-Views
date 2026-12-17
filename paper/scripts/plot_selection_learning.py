@@ -1,6 +1,6 @@
-"""Render Extended Data Fig. 3 from the archived measurements."""
+"""Render Supplementary Fig. 2 from the archived measurements."""
 from plot_paths import DATA
-from extended_data_style import title, save
+from supplementary_style import title, save
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -121,7 +121,7 @@ def learning_curves():
         assert not box.overlaps(
             ax.get_tightbbox(fig.canvas.get_renderer())
         ), "Legend touches a panel or label"
-    save(fig, 3)
+    save(fig, 2)
 
 
 if __name__ == "__main__":

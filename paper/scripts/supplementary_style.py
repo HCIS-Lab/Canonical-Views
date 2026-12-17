@@ -1,4 +1,4 @@
-"""Shared plot styles and label checks for Extended Data Figs. 1 to 3."""
+"""Shared plot styles and label checks for Supplementary Figs. 2 to 4."""
 from plot_paths import FIGURES
 import matplotlib
 
@@ -71,5 +71,5 @@ def save(fig, number):
                 and box.y1 <= fig.bbox.height + 0.8
             ), (number, label.get_text(), box)
     for extension in ["png", "pdf"]:
-        fig.savefig(FIGURES / f"extended_data_{number}.{extension}", dpi=400)
+        fig.savefig(FIGURES / f"supplementary_{number}.{extension}", dpi=400)
     plt.close(fig)

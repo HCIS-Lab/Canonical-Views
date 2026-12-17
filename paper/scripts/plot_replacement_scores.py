@@ -1,6 +1,6 @@
-"""Render Extended Data Fig. 1 from the archived measurements."""
+"""Render Supplementary Fig. 3 from the archived measurements."""
 from plot_paths import DATA
-from extended_data_style import title, save, TYPES, COLORS, POINTS
+from supplementary_style import title, save, TYPES, COLORS, POINTS
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -89,7 +89,7 @@ def score_changes():
         ax.set_xticks([-0.25, 0, 0.25, 0.50, 0.75])
         ax.set_xlabel("Selected minus replacement")
         title(ax, "cd"[col], ["Score at epoch 100", "Score gap at epoch 100"][col])
-    save(fig, 1)
+    save(fig, 3)
 
 
 if __name__ == "__main__":

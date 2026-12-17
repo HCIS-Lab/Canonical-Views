@@ -1,179 +1,119 @@
-#!/usr/bin/env python3
-"""Rebuild Figure 2 from its companion workbook.
-
-Run python plot_figure_2.py from any directory. Optional arguments are
---workbook FILE and --out-dir DIRECTORY. Requires Python 3.9 or later,
-matplotlib, numpy, pandas and openpyxl.
-"""
-import argparse
-from pathlib import Path
-from plot_paths import FIGURES
+"""Figure 2. Recalculate all five panels from run-level observations."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from plot_paths import DATA, FIGURES, export_figure
 
-FAMILIES = {
+WORKBOOK = DATA / "Source_Data_Figure_2.xlsx"
+TYPES = ["Expanded", "Expanded-like", "Foreshortened", "Foreshortened-like", "Remainder"]
+STYLES = {
+    "Side views": ("#0072B2", "-", "o"),
+    "Near-side views": ("#B86700", "--", "s"),
+    "Expanded": ("#0072B2", "-", "o"),
+    "Expanded-like": ("#964584", "--", "^"),
+    "Foreshortened": ("#CB4B00", "-.", "s"),
+    "Foreshortened-like": ("#448031", (0, (5, 1.8, 1, 1.8, 1, 1.8)), "D"),
+    "Remainder": ("#494E58", "-", "x"),
     "Expanded family": ("#0072B2", "-", "o"),
-    "Foreshortened family": ("#AF5100", "--", "s"),
-    "Remainder": ("#535866", "-.", "^"),
+    "Foreshortened family": ("#B34C05", "--", "s"),
 }
-CHECKPOINTS = list(range(1, 101))
-STRAIGHT = "Multiview straight-on"
-BOUND = "Single-image upper bound"
 
 
-def load_curves(source):
-    sheets = pd.read_excel(source, sheet_name=None, engine="openpyxl")
-    runs = sheets["Run selections"]
-    direct = sheets["Straight-on counts"]
-    availability = sheets["Availability"].set_index("Group")["Plotted reference (%)"]
-    counts = ["Expanded", "Expanded-like", "Foreshortened", "Foreshortened-like", "Remainder"]
-    if not runs[counts].sum(axis=1).eq(runs["Total choices"]).all():
-        raise ValueError("Type counts must sum to the number of choices.")
-    summaries = {}
+def summaries():
+    """All shares, including panel c, use every choice as the denominator."""
+    main = pd.read_csv(DATA / "TEN_RUN_TRAJECTORIES.csv")
+    tiny = pd.read_csv(DATA / "E20_E21_trajectories.csv")
+    tiny = tiny[(tiny.suite == "E21") & (tiny.condition == "free")].copy()
+    single = pd.read_excel(WORKBOOK, sheet_name="Run selections", engine="openpyxl")
+    single = single[single.Condition == "Single-image"].rename(
+        columns={"Epoch": "epoch", "Run ID": "seed"})
+    assert single["Total choices"].eq(160 * 114).all()
+    assert single[TYPES].sum(axis=1).eq(single["Total choices"]).all()
+    single[TYPES] = single[TYPES].div(single["Total choices"], axis=0) * 100
+    for frame, n in [(main, 10), (tiny, 5), (single, 5)]:
+        assert frame.seed.nunique() == n and len(frame) == 100 * n
+        assert not frame.duplicated(["seed", "epoch"]).any()
+        assert set(frame.epoch) == set(range(1, 101))
+    counts = pd.read_csv(DATA / "held_out_camera_counts.csv")
+    total = counts["count"].sum()
+    assert total == 160 * 114
+    matched = counts[counts.camera_group.isin(["side", "near-side"])]
+    assert matched["count"].sum() == 160 * 30
+    available = counts.groupby("view_type")["count"].sum() * 100 / total
+    result = []
 
-    def summarize(panel, series, frame, numerator):
-        values = frame.assign(share=100 * numerator / frame["Total choices"])
-        grouped = values.groupby("Epoch").share.agg(["mean", "std", "count"])
-        if not grouped["count"].eq(5).all():
-            raise ValueError(f"Expected five run values per epoch in {series}.")
-        summaries[panel, series] = grouped
+    def add(panel, series, df, values, baseline):
+        stats = df.assign(y=values).groupby("epoch").y.agg(["mean", "std", "count"])
+        assert values.between(0, 100).all()
+        stats["Panel"], stats["Series"], stats["Available (%)"] = panel, series, baseline
+        result.append(stats.rename_axis("Epoch").reset_index())
 
-    for condition in ["Multiview", "Single-image"]:
-        frame = runs[runs.Condition == condition]
-        expected_total = 91200 if condition == "Multiview" else 18240
-        if (frame.duplicated(["Run ID", "Epoch"]).any()
-                or not frame.groupby("Run ID").size().eq(100).all()
-                or frame["Run ID"].nunique() != 5 or set(frame.Epoch) != set(range(1, 101))
-                or not frame["Total choices"].eq(expected_total).all()):
-            raise ValueError(f"Incomplete or duplicated observations for {condition}.")
-        if condition == "Single-image":
-            summarize("a", "Expanded family", frame, frame.Expanded + frame["Expanded-like"])
-            summarize("a", "Foreshortened family", frame, frame.Foreshortened + frame["Foreshortened-like"])
-            summarize("a", "Remainder", frame, frame.Remainder)
-            summarize("b", BOUND, frame, frame.Expanded + frame.Foreshortened)
-    if (sorted(direct.Epoch.unique()) != CHECKPOINTS or direct.duplicated(["Run ID", "Epoch"]).any()
-            or set(direct["Run ID"]) != set(runs.loc[runs.Condition == "Multiview", "Run ID"])
-            or not direct["Total choices"].eq(91200).all()):
-        raise ValueError("Unexpected multiview straight-on observations.")
-    summarize("b", STRAIGHT, direct, direct["Straight-on"])
-
-    archived = sheets["Plotted values"].set_index(["Panel", "Series", "Epoch"]).sort_index()
-    computed = pd.concat(summaries, names=["Panel", "Series"]).sort_index()
-    if not computed.index.equals(archived.index):
-        raise ValueError("Run data and plotted values cover different observations.")
-    np.testing.assert_allclose(computed[["mean", "std", "count"]],
-                               archived[["Mean (%)", "Sample SD (pp)", "Runs"]],
-                               atol=1e-10, rtol=0)
-    return summaries, availability
-
-
-def band(ax, points, color):
-    x = points.index.to_numpy()
-    center, sd = points["mean"].to_numpy(), points["std"].to_numpy()
-    ax.fill_between(x, center - sd, center + sd, color=color, alpha=0.14,
-                    linewidth=0, zorder=1)
-
-
-def axis_labels(ax, panel, title):
-    ax.set_title(title, loc="left", pad=8, fontsize=10.5, weight="semibold")
-    ax.annotate(panel, xy=(0, 1), xycoords="axes fraction", xytext=(-30, 8),
-                textcoords="offset points", ha="left", va="baseline", weight="bold",
-                fontsize=13, annotation_clip=False)
-    ax.set_xlabel("Training epoch", labelpad=3)
-    ax.set_xlim(-0.7, 101.7)
-    ax.set_xticks([1, 25, 50, 75, 100])
-    ax.tick_params(direction="out", length=3, width=0.7, pad=3)
-    ax.spines[["right", "top"]].set_visible(False)
+    # The recorded column names predate the geometric labels used in Fig. 1a.
+    for panel, df in [("a", main), ("b", tiny)]:
+        add(panel, "Side views", df, df.planar_share_pct, 600 / 114)
+        add(panel, "Near-side views", df, df.near_planar_share_pct, 2400 / 114)
+    exp = main.expanded_share_pct + main.expanded_like_share_pct
+    np.testing.assert_allclose(exp, main.expanded_family_share_pct)
+    exp_pct = available.expanded + available["expanded-like"]
+    # Every side or near-side image is in one of the two families. Exclude
+    # foreshortened images from the other 84 positions only for panel c.
+    short30 = main.planar_share_pct + main.near_planar_share_pct - exp
+    add("c", "Expanded family", main, exp, exp_pct)
+    add("c", "Foreshortened family", main, short30, 3000 / 114 - exp_pct)
+    columns = [t.lower().replace("-", "_") + "_share_pct" for t in TYPES]
+    np.testing.assert_allclose(main[columns].sum(axis=1), 100)
+    for name, col in zip(TYPES, columns):
+        add("d", name, main, main[col], available[name.lower()])
+    add("e", "Expanded family", single, single.Expanded + single["Expanded-like"], exp_pct)
+    add("e", "Foreshortened family", single, single.Foreshortened + single["Foreshortened-like"],
+        available.foreshortened + available["foreshortened-like"])
+    add("e", "Remainder", single, single.Remainder, available.remainder)
+    return pd.concat(result, ignore_index=True).rename(columns={
+        "mean": "Mean (%)", "std": "Sample SD (pp)", "count": "Runs"
+    })[["Panel", "Series", "Epoch", "Runs", "Mean (%)", "Sample SD (pp)", "Available (%)"]]
 
 
-def make_figure(curves, available):
-    plt.rcParams.update({
-        "font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial"], "font.size": 8.5,
-        "axes.labelsize": 8.5, "axes.linewidth": 0.7,
-        "axes.labelcolor": "#20252A", "xtick.color": "#30353B", "ytick.color": "#30353B",
-        "legend.fontsize": 8.2, "legend.frameon": False,
-        "svg.fonttype": "none", "pdf.fonttype": 42, "savefig.facecolor": "white",
-    })
-    fig = plt.figure(figsize=(6.70, 5.70))
-    grid = fig.add_gridspec(2, 1, left=0.105, right=0.983, bottom=0.14, top=0.928,
-                            height_ratios=[1.0, 1.0], hspace=0.96)
-    family_ax = fig.add_subplot(grid[0])
-    straight_ax = fig.add_subplot(grid[1])
-    axis_labels(family_ax, "a", "View families in single-image recognition")
-    axis_labels(straight_ax, "b", "Straight-on choices in single-image and multiview recognition")
-    for ax in [family_ax, straight_ax]:
-        ax.set_ylabel("Selected views (%)", labelpad=3)
-    family_handles = []
-    family_ax.set_ylim(0, 100)
-    family_ax.set_yticks(range(0, 101, 20))
-    for name, (color, style, marker) in FAMILIES.items():
-        points = curves["a", name]
-        band(family_ax, points, color)
-        family_ax.axhline(available[name], color=color, linewidth=1.05,
-                          linestyle=(0, (0.7, 1.65)), dash_capstyle="round", zorder=2)
-        line, = family_ax.plot(points.index, points["mean"], color=color, linestyle=style,
-                               marker=marker, markevery=[9, 29, 49, 69, 99], ms=3.2,
-                               mfc="white", mew=0.85, lw=1.45, zorder=3)
-        family_handles.append(line)
-    fig.legend(family_handles, [f"{n} ({available[n]:.2f}%)" for n in FAMILIES],
-               loc="center", bbox_to_anchor=(0.52, 0.550), ncol=3,
-               columnspacing=1.5, handletextpad=0.5, handlelength=2.5)
-    fig.text(0.52, 0.515, "Dotted lines show candidate availability (in parentheses).",
-             ha="center", va="center", fontsize=8, color="#414750")
-
-    ax = straight_ax
-    bound = curves["b", BOUND]
-    band(ax, bound, "#B45A12")
-    upper, = ax.plot(bound.index, bound["mean"], color="#AF5100", linestyle="--",
-                     lw=1.6, zorder=3)
-    baseline = ax.axhline(available["Straight-on"], color="#434950",
-                          lw=1.2, ls=(0, (1, 2.2)), dash_capstyle="round", zorder=2)
-    points = curves["b", STRAIGHT]
-    band(ax, points, "#006DA3")
-    observed, = ax.plot(points.index, points["mean"], color="#006DA3", lw=1.6,
-                        marker="o", mfc="white", ms=4, mew=1, markevery=(9, 10), zorder=4)
-    ax.set_ylim(0, 40)
-    ax.set_yticks([0, 10, 20, 30, 40])
-    fig.legend([observed, upper, baseline],
-               ["Multiview", "Single-image upper bound",
-                f"Availability ({available['Straight-on']:.2f}%)"],
-               loc="center", bbox_to_anchor=(0.52, 0.059), ncol=3,
-               columnspacing=1.45, handletextpad=0.5, handlelength=2.3)
-    fig.text(0.52, 0.020, "Shading shows ±1 sample s.d. across five runs per setting.",
-             ha="center", va="center", fontsize=8, color="#414750")
-    return fig
-
-
-def require_matplotlib_panel_alignment(fig):
-    """Check that the stacked panels use equal plotting widths and heights."""
-    fig.canvas.draw()
-    upper, lower = [ax.get_window_extent() for ax in fig.axes]
-    left, right, height = upper.x0 - lower.x0, upper.x1 - lower.x1, upper.height - lower.height
-    tolerance = 1.5 * fig.dpi / 72
-    if max(abs(left), abs(right), abs(height)) > tolerance:
-        raise ValueError("The stacked panels must have aligned sides and equal heights.")
-
-
-def main():
-    here = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workbook", type=Path, default=here.parent / "source_data/Source_Data_Figure_2.xlsx")
-    parser.add_argument("--out-dir", type=Path, default=FIGURES)
-    parser.add_argument("--svg", action="store_true", help="Also write an editable SVG.")
-    args = parser.parse_args()
-    fig = make_figure(*load_curves(args.workbook))
-    require_matplotlib_panel_alignment(fig)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.out_dir / "figure_2.png", dpi=500)
-    fig.savefig(args.out_dir / "figure_2.pdf", metadata={"Title": "Figure 2 · Single-image and multiview selection"})
-    if args.svg:
-        fig.savefig(args.out_dir / "figure_2.svg")
+def draw(data):
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.7,
+                         "axes.linewidth": .7, "legend.frameon": False,
+                         "pdf.fonttype": 42, "svg.fonttype": "none"})
+    fig = plt.figure(figsize=(7.8, 7.55))
+    titles = ["ResNet-18 · Multiview", "TinyViT · Multiview",
+              "Multiview · Same 30 positions", "Multiview · All 114 positions",
+              "Single image · All 114 positions"]
+    boxes = [(.087,.754,.392,.178), (.593,.754,.392,.178),
+             (.087,.421,.392,.178), (.593,.421,.392,.178),
+             (.087,.073,.587,.178)]
+    for panel, title, box, high in zip("abcde", titles, boxes, [75,75,100,100,100]):
+        ax = fig.add_axes(box)
+        fig.text(box[0]-.074, box[1]+.202, panel, fontweight="bold")
+        ax.set_title(title, loc="left", pad=12, weight="bold", color="#192e40")
+        for name, values in data[data.Panel == panel].groupby("Series", sort=False):
+            color, ls, marker = STYLES[name]
+            x, mean, sd = values[["Epoch", "Mean (%)", "Sample SD (pp)"]].values.T
+            ax.fill_between(x, mean-sd, mean+sd, color=color, lw=0, alpha=.12)
+            ax.axhline(values["Available (%)"].iloc[0], ls=(0,(1,2.2)), lw=1.05, color=color)
+            ax.plot(x, mean, color=color, lw=1.45, ls=ls, label=name, marker=marker,
+                    ms=3.1, markevery=(9,10), mfc="white", mew=.8)
+        ax.set(xlabel="Training epoch", ylabel="Choices (%)", xlim=(.2,101),
+               ylim=(0,high), xticks=[1,25,50,75,100], yticks=range(0,high+1,25))
+        ax.spines[["top","right"]].set_visible(False)
+        ax.tick_params(length=2.5, pad=2)
+        if panel == "e":
+            ax.legend(loc="center left", bbox_to_anchor=(1.03,.5), labelspacing=1.0)
+        else:
+            ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(.5, -.29),
+                      fontsize=8.2, handlelength=2.0, handletextpad=.5,
+                      borderaxespad=0, columnspacing=1.25, labelspacing=.24)
+    export_figure(fig, FIGURES, "figure_2")
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    calculated = summaries()
+    archived = pd.read_excel(WORKBOOK, sheet_name="Plotted values", engine="openpyxl")
+    pd.testing.assert_frame_equal(calculated, archived, check_dtype=False, rtol=1e-10, atol=1e-10)
+    draw(calculated)

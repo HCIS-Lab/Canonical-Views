@@ -1,4 +1,4 @@
-"""Supplementary Fig. 3 (Note 9). Recognition after exchanging image sets."""
+"""Supplementary Fig. 7 (Note 9). Recognition after exchanging image sets."""
 import csv
 import numpy as np
 import matplotlib
@@ -28,5 +28,5 @@ with plt.rc_context(style):
              Line2D([0],[0],color='#D55E00',marker='s',ls='--',lw=1.3,label='Recognizer trained without expanded family')]
     fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.54,.99),frameon=False,ncol=1,fontsize=8)
     fig.text(.52,.035,'Thin lines: three runs     Thick lines: run means     No further training',ha='center',fontsize=7.5)
-    for ext in ['png','pdf','svg']:fig.savefig(O/f'supplementary_3.{ext}',dpi=400,facecolor='white')
+    for ext in ['png','pdf','svg']:fig.savefig(O/f'supplementary_7.{ext}',dpi=400,facecolor='white')
     plt.close(fig)

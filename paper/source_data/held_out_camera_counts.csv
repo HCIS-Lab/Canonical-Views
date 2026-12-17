@@ -1,7 +1,7 @@
 camera_group,view_type,count
-straight-on,expanded,682
-nearby,expanded-like,2880
+side,expanded,682
+near-side,expanded-like,2880
 other,foreshortened,1248
-straight-on,foreshortened,278
-nearby,foreshortened-like,960
+side,foreshortened,278
+near-side,foreshortened-like,960
 other,remainder,12192

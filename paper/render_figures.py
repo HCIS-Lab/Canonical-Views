@@ -11,13 +11,13 @@ FIGURES = (
     ("figure_2", "plot_figure_2"),
     ("figure_3", "plot_figure_3"),
     ("figure_4", "plot_figure_4"),
-    ("extended_data_1", "plot_replacement_scores"),
-    ("extended_data_2", "plot_replacement_probabilities"),
-    ("extended_data_3", "plot_selection_learning"),
-    ("extended_data_4", "plot_view_choices"),
     ("supplementary_1", "plot_training_views"),
-    ("supplementary_2", "plot_mochi"),
-    ("supplementary_3", "plot_exchanged_sets"),
+    ("supplementary_2", "plot_selection_learning"),
+    ("supplementary_3", "plot_replacement_scores"),
+    ("supplementary_4", "plot_replacement_probabilities"),
+    ("supplementary_5", "plot_view_choices"),
+    ("supplementary_6", "plot_mochi"),
+    ("supplementary_7", "plot_exchanged_sets"),
 )
 DIAGNOSTICS = (
     ("record_44_replacement_correlations", "plot_replacement_correlations"),
@@ -32,7 +32,7 @@ def render(items, folder, layout_python=None):
         files = [output / f"{stem}.{ext}" for ext in ("png", "pdf")]
         before = {p: p.stat().st_mtime_ns for p in files if p.exists()}
         python = sys.executable
-        if layout_python and stem in {"figure_4", "supplementary_2"}:
+        if layout_python and stem in {"figure_4", "supplementary_6"}:
             python = layout_python
         subprocess.run([python, str(PAPER / "scripts" / f"{script}.py")], check=True)
         for path in files:
@@ -54,7 +54,7 @@ def main():
     )
     parser.add_argument(
         "--layout-python",
-        help="optional Python executable with Matplotlib 3.11.2 for the original layout of Fig. 4 and Supplementary Fig. 2",
+        help="optional Python executable with Matplotlib 3.11.2 for the original layout of Fig. 4 and Supplementary Fig. 6",
     )
     args = parser.parse_args()
     render(FIGURES, "current", args.layout_python)
