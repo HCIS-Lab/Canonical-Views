@@ -34,19 +34,21 @@ The two scripts also export editable SVG files. The second script checks the mea
 | Near-side view | Foreshortened-like | Expanded-like |
 | Other | Foreshortened | Oblique |
 
-Figure 1a shows five images of the same object. Figure 1b shows how the model chooses and combines images. The original image filenames and the archived data columns `planar_share_pct` and `near_planar_share_pct` retain their historical identifiers. The columns measure side and near-side choices, respectively. The original data fields and filenames containing `Remainder` or `remainder` correspond to **oblique views**. Figure labels use the manuscript terminology.
+Figure 1a shows five images of the same object. The first two illustrate the expanded family and the next two the foreshortened family. Their colors match panel 2c. Figure 1b shows how the model chooses and combines images. The original image filenames and the archived data columns `planar_share_pct` and `near_planar_share_pct` retain their historical identifiers. The columns measure side and near-side choices, respectively. The original data fields and filenames containing `Remainder` or `remainder` correspond to **oblique views**. Figure labels use the manuscript terminology.
 
 | Panel | What is counted | Independent runs |
 | --- | --- | --- |
 | 2a | Side and near-side choices by ResNet-18 | 10 |
 | 2b | Side and near-side choices by TinyViT, E21 free condition | 5 |
-| 2c | Expanded and foreshortened families at the same 30 positions | 10 |
+| 2c | Expanded vs. foreshortened families at the 30 side and near-side positions, each divided by all choices | 10 |
 | 2d | Five exposure types at all 114 positions | 10 |
 | 2e | Single-image recognition at all 114 positions, grouped into expanded-family, foreshortened-family and oblique views | 5 |
 
 Panel 2c counts only side and near-side views in each family and expresses each count as a percentage of **all** choices. The availability denominator is all 18,240 images of 160 objects. Of these, 3,562 are expanded-family images and 1,238 are foreshortened-family images from the same positions. The comparison within the 30 positions uses a different denominator. At epoch 100, the expanded family accounts for 3,562 of 4,800 available images and 363,517 of 489,794 choices at those positions. Both round to 74.2%. Panels 2d and 2e also include the 1,248 foreshortened images from other positions. The workbook keeps the separate five-run multiview control in the Run selections sheet for Supplementary Note 2.
 
-In Fig. 3, the orange curves keep the number of choices from each group for each object and average over the images within that group. The purple curves keep how often each camera was chosen across all objects and apply those frequencies to every object. In Fig. 4, the smaller oblique set matches the **number of expanded-family images for each object**. It stays fixed throughout a run.
+In Fig. 3, the orange curves keep the number of choices from each group for each object and average over the images within that group. The purple curves keep how often each camera was chosen across all objects and apply those frequencies to every object. The purple curves use all 114 frequencies, including cameras that are rarely selected.
+
+Figure 4 numbers the groups by the views the active model can choose from during training. These are (1) all 114 views, (2) the expanded family, (3) all views outside that family, (4) all oblique views and (5) a fixed subset of oblique views, matched in size to group 2 for each object. Only test panel 4c supplies every image. Supplementary Figures 6 and 7 also label training conditions by which views were available to the selector.
 
 ### Figure index
 

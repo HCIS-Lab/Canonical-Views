@@ -36,7 +36,12 @@ def main():
         panel.imshow(images[j], interpolation="none")
         panel.axis("off")
         fig.text(x, .555, "Oblique" if view["name"] == "Remainder" else view["name"], ha="center", va="center")
-    fig.add_artist(plt.Line2D([.01, .985], [.465, .465], color="#c4cfd5", lw=.7))
+    # Group the first four examples exactly as in the two curves of Fig. 2c.
+    for x, label, color in [(.2955, "Expanded family", "#0072B2"),
+                            (.6375, "Foreshortened family", "#B34C05")]:
+        fig.add_artist(plt.Line2D([x - .154, x + .154], [.512, .512], color=color, lw=.9))
+        fig.text(x, .472, label, ha="center", va="center", weight="bold", color=color)
+    fig.add_artist(plt.Line2D([.01, .985], [.415, .415], color="#c4cfd5", lw=.7))
     fig.text(.012, .377, "b", fontsize=13, weight="bold")
     ax = fig.add_axes([.05, .01, .935, .425])
     ax.axis("off")
@@ -47,7 +52,7 @@ def main():
         ax.add_patch(FancyBboxPatch((x, .41), width, .38, boxstyle="round,pad=.01,rounding_size=.025",
                                     fc="#eff5f8", ec="#7696aa", lw=.85))
         ax.text(x+width/2, .60, label, ha="center", va="center", color=ink, fontsize=9)
-    ax.text(.474, .9, "Views of the same object", ha="center", color=ink, weight="bold")
+    ax.text(.474, .855, "Examples of selected views", ha="center", color=ink, weight="bold")
     for i, j in enumerate([0, 2, 4]):
         thumb = ax.inset_axes([.295 + i * .12, .414, .115, .39])
         thumb.imshow(images[j], interpolation="none")

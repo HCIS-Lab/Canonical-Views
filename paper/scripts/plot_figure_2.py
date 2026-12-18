@@ -82,7 +82,7 @@ def draw(data):
                          "pdf.fonttype": 42, "svg.fonttype": "none"})
     fig = plt.figure(figsize=(7.8, 7.55))
     titles = ["ResNet-18 · Multiview", "TinyViT · Multiview",
-              "Multiview · Side and near-side views", "Multiview · All 114 positions",
+              "Expanded vs. foreshortened families", "Multiview · Five view types",
               "Single image · All 114 positions"]
     boxes = [(.087,.754,.392,.178), (.593,.754,.392,.178),
              (.087,.421,.392,.178), (.593,.421,.392,.178),
@@ -90,7 +90,8 @@ def draw(data):
     for panel, title, box, high in zip("abcde", titles, boxes, [75,75,100,100,100]):
         ax = fig.add_axes(box)
         fig.text(box[0]-.074, box[1]+.202, panel, fontweight="bold")
-        ax.set_title(title, loc="left", pad=12, weight="bold", color="#192e40")
+        ax.set_title(title, loc="left", pad=12, weight="bold", color="#192e40",
+                     fontsize=9.3 if panel == "c" else 10.4)
         for name, values in data[data.Panel == panel].groupby("Series", sort=False):
             color, ls, marker = STYLES[name]
             x, mean, sd = values[["Epoch", "Mean (%)", "Sample SD (pp)"]].values.T
@@ -98,7 +99,7 @@ def draw(data):
             ax.axhline(values["Available (%)"].iloc[0], ls=(0,(1,2.2)), lw=1.05, color=color)
             ax.plot(x, mean, color=color, lw=1.45, ls=ls, label="Oblique" if name == "Remainder" else name, marker=marker,
                     ms=3.1, markevery=(9,10), mfc="white", mew=.8)
-        ax.set(xlabel="Training epoch", ylabel="Choices (%)", xlim=(.2,101),
+        ax.set(xlabel="Training epoch", ylabel="All choices (%)" if panel == "c" else "Choices (%)", xlim=(.2,101),
                ylim=(0,high), xticks=[1,25,50,75,100], yticks=range(0,high+1,25))
         ax.spines[["top","right"]].set_visible(False)
         ax.tick_params(length=2.5, pad=2)

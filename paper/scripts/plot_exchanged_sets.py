@@ -24,9 +24,9 @@ with plt.rc_context(style):
     ax.tick_params(labelsize=8);ax.grid(axis='y',alpha=.15,lw=.5)
     ax.set(ylim=(78,87),yticks=[78,80,82,84,86])
     fig.text(.52,.105,'Learner that originally selected the image sets',ha='center',fontsize=8)
-    handles=[Line2D([0],[0],color='#0072B2',marker='o',lw=1.3,label='Recognizer trained with all views'),
-             Line2D([0],[0],color='#D55E00',marker='s',ls='--',lw=1.3,label='Recognizer trained without expanded family')]
+    handles=[Line2D([0],[0],color='#0072B2',marker='o',lw=1.3,label='Recognizer free to choose any view during training'),
+             Line2D([0],[0],color='#D55E00',marker='s',ls='--',lw=1.3,label='Recognizer restricted to views outside the expanded family')]
     fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.54,.99),frameon=False,ncol=1,fontsize=8)
-    fig.text(.52,.035,'Thin lines: three runs     Thick lines: run means     No further training',ha='center',fontsize=7.5)
+    fig.text(.52,.035,'Thin lines show runs and thick lines show means',ha='center',fontsize=7.5)
     for ext in ['png','pdf','svg']:fig.savefig(O/f'supplementary_7.{ext}',dpi=400,facecolor='white')
     plt.close(fig)

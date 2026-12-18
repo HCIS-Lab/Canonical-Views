@@ -23,10 +23,10 @@ def main():
         assert len(sel)==len(matched)==100
         ax.fill_between(sel.index,sel-sd,sel+sd,color='#0072B2',alpha=.13,lw=0)
         l1,=ax.plot(sel.index,sel,color='#0072B2',lw=1.65,label='Selected images',zorder=3)
-        l2,=ax.plot(matched.index,matched,color='#A24707',ls='-.',lw=1.2,label='Random within each family')
+        l2,=ax.plot(matched.index,matched,color='#A24707',ls='-.',lw=1.2,label='Random within each group')
         l3,=ax.plot(pool.index,pool,color='#363636',ls='--',lw=1.05,label='All available images')
         pooled=shared[shared.metric==metric].groupby('epoch').same_camera_weights_for_all_objects.mean()
-        l4,=ax.plot(pooled.index,pooled,color='#79529A',ls=(0,(1.4,1.3)),lw=1.35,label='Same camera use for every object',zorder=2.8)
+        l4,=ax.plot(pooled.index,pooled,color='#79529A',ls=(0,(1.4,1.3)),lw=1.35,label='Same angle frequencies for all objects',zorder=2.8)
         ax.set_xlim(1,100);ax.set_xticks([1,50,100]);ax.set_ylabel(unit);ax.set_xlabel('Epoch')
         ax.set_title(title,loc='left',fontsize=7.6,pad=6)
         ax.text(-.23,1.06,letter,transform=ax.transAxes,fontsize=10,fontweight='bold')
