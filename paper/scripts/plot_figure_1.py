@@ -35,7 +35,7 @@ def main():
         panel = fig.add_axes([x - .072, .605, .144, .19])
         panel.imshow(images[j], interpolation="none")
         panel.axis("off")
-        fig.text(x, .555, view["name"], ha="center", va="center")
+        fig.text(x, .555, "Oblique" if view["name"] == "Remainder" else view["name"], ha="center", va="center")
     fig.add_artist(plt.Line2D([.01, .985], [.465, .465], color="#c4cfd5", lw=.7))
     fig.text(.012, .377, "b", fontsize=13, weight="bold")
     ax = fig.add_axes([.05, .01, .935, .425])

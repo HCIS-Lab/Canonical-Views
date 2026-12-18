@@ -82,7 +82,7 @@ def draw(data):
                          "pdf.fonttype": 42, "svg.fonttype": "none"})
     fig = plt.figure(figsize=(7.8, 7.55))
     titles = ["ResNet-18 · Multiview", "TinyViT · Multiview",
-              "Multiview · Same 30 positions", "Multiview · All 114 positions",
+              "Multiview · Side and near-side views", "Multiview · All 114 positions",
               "Single image · All 114 positions"]
     boxes = [(.087,.754,.392,.178), (.593,.754,.392,.178),
              (.087,.421,.392,.178), (.593,.421,.392,.178),
@@ -96,7 +96,7 @@ def draw(data):
             x, mean, sd = values[["Epoch", "Mean (%)", "Sample SD (pp)"]].values.T
             ax.fill_between(x, mean-sd, mean+sd, color=color, lw=0, alpha=.12)
             ax.axhline(values["Available (%)"].iloc[0], ls=(0,(1,2.2)), lw=1.05, color=color)
-            ax.plot(x, mean, color=color, lw=1.45, ls=ls, label=name, marker=marker,
+            ax.plot(x, mean, color=color, lw=1.45, ls=ls, label="Oblique" if name == "Remainder" else name, marker=marker,
                     ms=3.1, markevery=(9,10), mfc="white", mew=.8)
         ax.set(xlabel="Training epoch", ylabel="Choices (%)", xlim=(.2,101),
                ylim=(0,high), xticks=[1,25,50,75,100], yticks=range(0,high+1,25))

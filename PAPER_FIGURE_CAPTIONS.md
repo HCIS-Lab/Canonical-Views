@@ -13,7 +13,7 @@ model, comparison, metric, or number of repeated runs used in the figure.
 
 **Caption.** Exact view-type composition of the agent's selections over
 training. Curves show the mean selection share for Expanded, Expanded-like,
-Foreshortened, Foreshortened-like, and Remainder views; shaded regions denote
+Foreshortened, Foreshortened-like, and Oblique views; shaded regions denote
 SEM across repeated runs. Dashed horizontal references indicate each type's
 availability in the candidate-view pool, so departures from the reference show
 selection preference rather than dataset frequency alone.
@@ -23,7 +23,7 @@ selection preference rather than dataset frequency alone.
 **Caption.** View-family composition of the agent's selections over training.
 Expanded and Expanded-like views are combined as the expanded family, and
 Foreshortened and Foreshortened-like views as the foreshortened family; the
-Remainder is shown separately. Curves and shaded regions report mean +/- SEM
+oblique group is shown separately. Curves and shaded regions report mean +/- SEM
 across runs, and dashed references show candidate-pool availability. The
 vertical marker identifies the first epoch at which expanded-family selection
 share exceeds foreshortened-family share.

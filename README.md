@@ -4,7 +4,7 @@ This repository accompanies a study of how an active vision model learns to choo
 
 ## Reproduce the figures
 
-The figure source data in this repository reproduce four main figures, seven supplementary figures on a CPU. From the repository root, use Python 3.11 in a new environment.
+The figure source data in this repository reproduce four main figures and seven supplementary figures on a CPU. From the repository root, use Python 3.11 in a new environment.
 
 ```sh
 python3.11 -m venv .venv
@@ -24,7 +24,7 @@ The two scripts also export editable SVG files. The second script checks the mea
 
 ### Reading Figures 1 and 2
 
-**Bounding-box view** describes the camera relative to the box around the object. A side view is perpendicular to one of its six faces. Four offsets of 22.5° around each of these directions give 24 near-side views. The other 84 positions form the third group.
+**Bounding-box view** describes the camera relative to the box around the object. A side view is perpendicular to one of its six faces. To find the four near-side views around a side view, face the box and move the camera 22.5° up, down, left or right around the object. The six faces give 24 near-side positions in total. The other 84 positions form the third group.
 
 **Major-axis exposure** takes the object's major axis into account as well. A camera within 25° of either direction along that axis gives a foreshortened-family view. Apply this test separately to each object.
 
@@ -32,9 +32,9 @@ The two scripts also export editable SVG files. The second script checks the mea
 | --- | --- | --- |
 | Side view | Foreshortened | Expanded |
 | Near-side view | Foreshortened-like | Expanded-like |
-| Other | Foreshortened | Remainder |
+| Other | Foreshortened | Oblique |
 
-Figure 1a shows five images of the same object. Figure 1b shows how the model chooses and combines images. The original image filenames and the archived data columns `planar_share_pct` and `near_planar_share_pct` retain their historical identifiers. The columns measure side and near-side choices, respectively.
+Figure 1a shows five images of the same object. Figure 1b shows how the model chooses and combines images. The original image filenames and the archived data columns `planar_share_pct` and `near_planar_share_pct` retain their historical identifiers. The columns measure side and near-side choices, respectively. The original data fields and filenames containing `Remainder` or `remainder` correspond to **oblique views**. Figure labels use the manuscript terminology.
 
 | Panel | What is counted | Independent runs |
 | --- | --- | --- |
@@ -42,9 +42,11 @@ Figure 1a shows five images of the same object. Figure 1b shows how the model ch
 | 2b | Side and near-side choices by TinyViT, E21 free condition | 5 |
 | 2c | Expanded and foreshortened families at the same 30 positions | 10 |
 | 2d | Five exposure types at all 114 positions | 10 |
-| 2e | Single-image recognition at all 114 positions, grouped by family and remainder | 5 |
+| 2e | Single-image recognition at all 114 positions, grouped into expanded-family, foreshortened-family and oblique views | 5 |
 
-Panel 2c divides the counts from those 30 positions by **all** selected views. The availability denominator is all 18,240 images of 160 objects. Of these, 3,562 are expanded-family images and 1,238 are foreshortened-family images from the same positions. Panels 2d and 2e also include the 1,248 foreshortened images from other positions. The workbook keeps the separate five-run multiview control in the Run selections sheet for Supplementary Note 2.
+Panel 2c counts only side and near-side views in each family and expresses each count as a percentage of **all** choices. The availability denominator is all 18,240 images of 160 objects. Of these, 3,562 are expanded-family images and 1,238 are foreshortened-family images from the same positions. The comparison within the 30 positions uses a different denominator. At epoch 100, the expanded family accounts for 3,562 of 4,800 available images and 363,517 of 489,794 choices at those positions. Both round to 74.2%. Panels 2d and 2e also include the 1,248 foreshortened images from other positions. The workbook keeps the separate five-run multiview control in the Run selections sheet for Supplementary Note 2.
+
+In Fig. 3, the orange curves keep the number of choices from each group for each object and average over the images within that group. The purple curves keep how often each camera was chosen across all objects and apply those frequencies to every object. In Fig. 4, the smaller oblique set matches the **number of expanded-family images for each object**. It stays fixed throughout a run.
 
 ### Figure index
 
@@ -53,7 +55,7 @@ Panel 2c divides the counts from those 30 positions by **all** selected views. T
 | Fig. 1 | Bounding-box view, major-axis exposure and the recognition model | `figure_1` | [plot_figure_1.py](paper/scripts/plot_figure_1.py) | [object examples and geometry](paper/source_data/object_examples) |
 | Fig. 2 | Multiview and single-image choices over training | `figure_2` | [plot_figure_2.py](paper/scripts/plot_figure_2.py) | [ResNet-18](paper/source_data/TEN_RUN_TRAJECTORIES.csv), [TinyViT](paper/source_data/E20_E21_trajectories.csv), [image counts](paper/source_data/held_out_camera_counts.csv), [single-image runs and plotted values](paper/source_data/Source_Data_Figure_2.xlsx) |
 | Fig. 3 | Shape cues in selected and available views | `figure_3` | [plot_figure_3.py](paper/scripts/plot_figure_3.py) | [Source_Data_Figure_3.xlsx](paper/source_data/Source_Data_Figure_3.xlsx) |
-| Fig. 4 | Recognition with five training view pools | `figure_4` | [plot_figure_4.py](paper/scripts/plot_figure_4.py) | [E27_E29_trajectories.csv](paper/source_data/E27_E29_trajectories.csv) |
+| Fig. 4 | Recognition after training with five sets of available views | `figure_4` | [plot_figure_4.py](paper/scripts/plot_figure_4.py) | [E27_E29_trajectories.csv](paper/source_data/E27_E29_trajectories.csv) |
 | Supplementary Fig. 1 | Note 5. Training on early, late and alternative views | `supplementary_1` | [plot_training_views.py](paper/scripts/plot_training_views.py) | [Source_Data_Supplementary_Figure_1.xlsx](paper/source_data/Source_Data_Supplementary_Figure_1.xlsx) |
 | Supplementary Fig. 2 | Note 5. Learning and recognition from saved selections | `supplementary_2` | [plot_selection_learning.py](paper/scripts/plot_selection_learning.py) | [e18_source_learning_curves.csv](paper/source_data/e18_source_learning_curves.csv), [e18_source_recognizer_scores.csv](paper/source_data/e18_source_recognizer_scores.csv) |
 | Supplementary Fig. 3 | Note 6. Scores after replacing a selected view | `supplementary_3` | [plot_replacement_scores.py](paper/scripts/plot_replacement_scores.py) | [replacement_runs.csv](paper/source_data/replacement_runs.csv) |

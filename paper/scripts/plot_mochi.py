@@ -16,7 +16,7 @@ conditions=['free','expanded_family','remainder','remainder_matched']
 colors=['#222222','#0072B2','#D55E00','#882255']
 df=pd.read_csv(D/'E28_by_run.csv'); baseline=df[df.model=='imagenet'].iloc[0]
 fig,axs=plt.subplots(1,2,figsize=(8.3,3.7));fig.subplots_adjust(left=.09,right=.99,bottom=.29,top=.78,wspace=.31)
-names=['All views','Expanded\nfamily only','Remainder\nonly','Count-matched\nremainder']
+names=['All views','Expanded\nfamily only','Oblique\nonly','Count-matched\noblique']
 for ax,metric,lab,title,ylab in zip(axs,['raw_accuracy_pct','macro_chance_adjusted_score'],'ab',['Trial-average accuracy','Equal-weight condition groups'],['Accuracy (%)','Chance-adjusted score']):
  for i,cond in enumerate(conditions):
   vals=df[df.condition==cond][metric].to_numpy()

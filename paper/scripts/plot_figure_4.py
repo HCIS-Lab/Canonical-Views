@@ -19,7 +19,7 @@ def main():
     a=p.parse_args()
     d=pd.read_csv(a.data)
     conditions=['free','expanded_family','no_expanded','remainder','remainder_matched']
-    labels=['All views available','Expanded-family views only','Expanded-family views excluded','Remainder views only','Smaller remainder pool (matched count)']
+    labels=['All views available','Expanded-family views only','Expanded-family views excluded','Oblique views only','Oblique views only (matched count)']
     colors=['#222222','#0072B2','#009E73','#D55E00','#882255']
     styles=['-','--',(0,(5,2,1,2)),'-.',':']
     markers=['o','s','D','^','v']

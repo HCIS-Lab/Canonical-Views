@@ -50,7 +50,7 @@ def probability_changes():
                 lw=1.15,
                 capsize=2.3,
             )
-        ax.set_yticks(range(5), TYPES)
+        ax.set_yticks(range(5), [*TYPES[:4], "Oblique"])
         ax.axvline(0, ls=":", color="#666666", lw=1, zorder=0)
         ax.set_ylim(4.53, -0.49)
         ax.set_xlim(-2.08, 3.28)

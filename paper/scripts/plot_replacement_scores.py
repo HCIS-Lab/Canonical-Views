@@ -34,7 +34,7 @@ def score_changes():
         norm = Normalize(-0.6, 0.6, clip=True)
         cmap = plt.get_cmap("RdBu_r")
         ax.imshow(mat.values, aspect="auto", cmap=cmap, norm=norm)
-        ax.set_yticks(range(5), TYPES)
+        ax.set_yticks(range(5), [*TYPES[:4], "Oblique"])
         ax.set_xticks(range(10), mat.columns)
         ax.set_xlabel("Epoch when views were selected")
         ax.tick_params(length=2, pad=2)
@@ -83,7 +83,7 @@ def score_changes():
                 lw=1,
                 zorder=3,
             )
-        ax.set_yticks(range(5), TYPES if col == 0 else [""] * 5)
+        ax.set_yticks(range(5), [*TYPES[:4], "Oblique"] if col == 0 else [""] * 5)
         ax.set_ylim(4.55, -0.55)
         ax.set_xlim(-0.29, 0.88)
         ax.set_xticks([-0.25, 0, 0.25, 0.50, 0.75])
