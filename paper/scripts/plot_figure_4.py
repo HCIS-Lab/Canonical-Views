@@ -33,7 +33,7 @@ def main():
     fig.subplots_adjust(left=.07,right=.99,bottom=.17,top=.65,wspace=.29)
     plotted=[]
     for ax,k,panel,title in zip(axs,['policy_accuracy_pct','random_accuracy_pct','all_views_accuracy_pct'],'abc',
-                               ['Initial image + five choices','Five random test views','All 114 test views']):
+                               ['Model-selected views','Five random test views','All 114 test views']):
         for c,label,color,ls,marker in zip(conditions,labels,colors,styles,markers):
             z=d[d.condition==c].groupby('epoch')[k].agg(['mean','std'])
             x=z.index.to_numpy(); y=z['mean'].to_numpy(); sd=z['std'].to_numpy()
